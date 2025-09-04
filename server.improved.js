@@ -1,3 +1,5 @@
+const { json } = require("stream/consumers")
+
 const http = require( "http" ),
       fs   = require( "fs" ),
       // IMPORTANT: you must run `npm install` in the directory for this assignment
@@ -9,11 +11,9 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  //{date: "2024-05-20", thing: "lunch", done: true, dayRemaining: 0}, 
 ]
-
+let ID = 0
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
     handleGet( request, response )    
@@ -38,14 +38,27 @@ const handlePost = function( request, response ) {
   request.on( "data", function( data ) {
       dataString += data 
   })
-
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
-
+    item = JSON.parse(dataString)
+    console.log( item )
+  
+  const today = new Date()
+  const dueDate = new Date(item.date)
+  if(item.done){
+    dayRemaining = "Done"
+  } else if(dueDate < today){
+    dayRemaining = "Overdue"
+  } else {
+    const diffTime = Math.abs(dueDate - today)
+    dayRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + " days remaining"
+  }
+  item.dayRemaining = dayRemaining
+  item.id = ID
+  ID++
     // ... do something with the data here!!!
-
+    appdata.push( item )
     response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+    response.end(JSON.stringify(appdata) )
   })
 }
 

@@ -19,6 +19,10 @@ const server = http.createServer( function( request,response ) {
     handleGet( request, response )    
   }else if( request.method === "POST" ){
     handlePost( request, response ) 
+  } else if(request.method == "DELETE"){
+    handleDelete( request, response )
+  } else if(request.method == "PUT"){
+    handlePUT( request, response )
   }
 })
 
@@ -50,7 +54,7 @@ const handlePost = function( request, response ) {
     dayRemaining = "Overdue"
   } else {
     const diffTime = Math.abs(dueDate - today)
-    dayRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + " days remaining"
+    dayRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
   }
   item.dayRemaining = dayRemaining
   item.id = ID
@@ -60,6 +64,38 @@ const handlePost = function( request, response ) {
     response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
     response.end(JSON.stringify(appdata) )
   })
+}
+
+const handleDelete = function( request, response ) {
+  let dataString = ""
+
+  request.on( "data", function( data ) {
+      dataString += data 
+  })
+  request.on( "end", function() {
+    item = JSON.parse(dataString)
+    console.log( item )
+  
+    const index = appdata.findIndex(obj => obj.id === item.id);
+    if (index !== -1) {
+      appdata.splice(index, 1);
+    }
+    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
+    response.end(JSON.stringify(appdata) )
+  })
+}
+
+const handlePUT = function( request, response ) {
+  const id = parseInt(request.url.split("/").pop());
+
+    const index = appdata.findIndex(obj => obj.id === id);
+    if (index !== -1) {
+      appdata[index].done = true
+      appdata[index].dayRemaining = "Done"
+    }
+    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
+    response.end(JSON.stringify(appdata) )
+  
 }
 
 const sendFile = function( response, filename ) {

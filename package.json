@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "Todolist",
+  "version": "1.0",
+  "description": "A simple todo list application",
+  "author": "Michael Lin",
   "scripts": {
     "start": "node server.improved.js"
   },

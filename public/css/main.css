@@ -2,3 +2,30 @@ body {
   background:black;
   color:white;
 }
+
+h1 {
+  font-family: "Roboto", sans-serif;
+}
+
+h2 {
+  font-family: "Roboto", sans-serif;
+}
+
+form {
+  text-align: center;
+  font-family: "Roboto", sans-serif;
+}
+
+tr, td {
+  font-family: "Roboto", sans-serif;
+  border: 1px solid white;
+}
+
+#table {
+  border: 2px solid gray;
+  margin: auto;
+}
+
+.center {
+  text-align: center;
+}

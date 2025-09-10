@@ -1,18 +1,359 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>CS4241 Assignment 2</title>
+    <title>CS4241 Assignment 2 - Brendan Leu</title>
     <meta charset="utf-8">
-    <script src="js/main.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/main.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+    <div class="page-content">
+      <h1>Spaceship Battle Log</h1>
+      <p>Log and keep track of previous battle encounters.</p>
+      <form method="POST" id="myForm">
+        <p>
+          <label for="battle_id">Battle ID:</label>
+          <input type="text" name="battle_id" id="battle_id" placeholder="Battle ID">
+          (Leave blank for new battle)
+        </p>
+        <div class="button" id="populate-form">Populate from ID</div>
+        <h2>My Ship Info:</h2>
+        <p>
+          <label for="my_ship_name">Ship Name:</label>
+          <input type="text" name="my_ship_name" id="my_ship_name" placeholder="Ship Name">
+          <label for="my_ship_id">Ship ID Number:</label>
+          <input type="text" name="my_ship_id" id="my_ship_id" placeholder="XX_XXX">
+        </p>
+        <h2>Opposing Force's Info:</h2>
+        <p>
+          <label for="opposing_ship_name">Ship Name:</label>
+          <input type="text" name="opposing_ship_name" id="opposing_ship_name" placeholder="Ship Name">
+          <label for="opposing_ship_id">Ship ID Number:</label>
+          <input type="text" name="opposing_ship_id" id="opposing_ship_id" placeholder="XX_XXX">
+        </p>
+        <h2>Summary Info:</h2>
+        <p>
+          <label for="start_month">Start:</label>
+          <select name="start_month" id="start_month">
+            <option value="0" selected>*month*</option>
+            <option value="0">1 - January</option>
+            <option value="1">2 - February</option>
+            <option value="2">3 - March</option>
+            <option value="3">4 - April</option>
+            <option value="4">5 - May</option>
+            <option value="5">6 - June</option>
+            <option value="6">7 - July</option>
+            <option value="7">8 - August</option>
+            <option value="8">9 - September</option>
+            <option value="9">10 - October</option>
+            <option value="10">11 - November</option>
+            <option value="11">12 - December</option>
+          </select>
+          <select name="start_day" id="start_day">
+            <option value="0" selected>*day*</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+          </select>
+          <select name="start_year" id="start_year">
+            <option value="2085">2085</option>
+            <option value="2086">2086</option>
+            <option value="2087" selected>2087</option>
+            <option value="2088">2088</option>
+            <option value="2089">2089</option>
+          </select>
+          (
+          <select name="start_hour" id="start_hour">
+            <option value="0" selected>*hour*</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+          </select>
+          :
+          <select name="start_minute" id="start_minute">
+            <option value="0" selected>*minute*</option>
+            <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+            <option value="32">32</option>
+            <option value="33">33</option>
+            <option value="34">34</option>
+            <option value="35">35</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+            <option value="46">46</option>
+            <option value="47">47</option>
+            <option value="48">48</option>
+            <option value="49">49</option>
+            <option value="50">50</option>
+            <option value="51">51</option>
+            <option value="52">52</option>
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57</option>
+            <option value="58">58</option>
+            <option value="59">59</option>
+          </select>
+          )
+        </p>
+        <p>
+          <label for="end_month">End:</label>
+          <select name="end_month" id="end_month">
+            <option value="0" selected>*month*</option>
+            <option value="0">1 - January</option>
+            <option value="1">2 - February</option>
+            <option value="2">3 - March</option>
+            <option value="3">4 - April</option>
+            <option value="4">5 - May</option>
+            <option value="5">6 - June</option>
+            <option value="6">7 - July</option>
+            <option value="7">8 - August</option>
+            <option value="8">9 - September</option>
+            <option value="9">10 - October</option>
+            <option value="10">11 - November</option>
+            <option value="11">12 - December</option>
+          </select>
+          <select name="end_day" id="end_day">
+            <option value="0" selected>*day*</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+          </select>
+          <select name="end_year" id="end_year">
+            <option value="2085">2085</option>
+            <option value="2086">2086</option>
+            <option value="2087" selected>2087</option>
+            <option value="2088">2088</option>
+            <option value="2089">2089</option>
+          </select>
+          (
+          <select name="end_hour" id="end_hour">
+            <option value="0" selected>*hour*</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+          </select>
+          :
+          <select name="end_minute" id="end_minute">
+            <option value="0" selected>*minute*</option>
+            <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+            <option value="32">32</option>
+            <option value="33">33</option>
+            <option value="34">34</option>
+            <option value="35">35</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+            <option value="46">46</option>
+            <option value="47">47</option>
+            <option value="48">48</option>
+            <option value="49">49</option>
+            <option value="50">50</option>
+            <option value="51">51</option>
+            <option value="52">52</option>
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57</option>
+            <option value="58">58</option>
+            <option value="59">59</option>
+          </select>
+          )
+        </p>
+        <h2>Damage Report</h2>
+        <p>
+          <textarea name="damage_report" id="damage_report" rows="7" placeholder="begin damage report..."></textarea>
+        </p>
+        <button>Submit Log Entry</button>
+      </form>
+    </div>
+
+    <div>
+      <h1>Current Log:</h1>
+      <button id="refresh-button" onclick="fetchData()"><i class="fa-solid fa-rotate-right"></i> Refresh Database</button>
+      <table id="db_table">
+      </table>
+    </div>
+    <script src="js/main.js"></script>
   </body>
 </html>

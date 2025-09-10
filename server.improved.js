@@ -15,9 +15,10 @@ const appdata = [
 ]
 
 const server = http.createServer( function( request,response ) {
+  console.log("INCOMING:", request.method, request.url)
   if( request.method === "GET" ) {
     handleGet( request, response )    
-  }else if( request.method === "POST" ){
+  }else if( request.method === "POST"){
     handlePost( request, response ) 
   }
 })
@@ -33,20 +34,43 @@ const handleGet = function( request, response ) {
 }
 
 const handlePost = function( request, response ) {
-  let dataString = ""
+  if(request.url === "/submit") { 
+    let dataString = ""
 
-  request.on( "data", function( data ) {
-      dataString += data 
-  })
+    request.on( "data", function( data ) {
+        dataString += data 
+    })
 
-  request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    request.on( "end", function() {
+      console.log( JSON.parse( dataString ) )
 
-    // ... do something with the data here!!!
+      // ... do something with the data here!!!
+      json = JSON.parse(dataString);
+      console.log(json["name"]);  
+      console.log(json["programming_language"]);
+      console.log(json["years_of_experience"]); 
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
-  })
+      const experience = parseInt(json["years_of_experience"]);
+      let job_level;
+      if(experience <= 2) {
+        job_level = "entry";
+      }
+      else if(experience <= 5) {
+        job_level = "junior";
+      }
+      else if(experience > 5) {
+        job_level = "senior";
+      }
+
+      console.log(job_level);
+      response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
+      response.end("test")
+    })
+  }
+  else {
+    response.writeHead(405, { "Content-Type": "text/plain" })
+    response.end("POST invalid for " + request.url)
+  }
 }
 
 const sendFile = function( response, filename ) {

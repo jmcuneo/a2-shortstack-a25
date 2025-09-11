@@ -9,9 +9,39 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { 
+    "assignee": {
+      "president": true,
+      "vicepresident": false,
+      "treasurer": false,
+      "secretary": false
+    },
+    "task": "Schedule weekly meeting",
+    "complete": true,
+    "partnerTask": false
+  },
+  { 
+    "assignee": {
+      "president": false,
+      "vicepresident": true,
+      "treasurer": false,
+      "secretary": false
+    },
+    "task": "Talk to unruly brother",
+    "complete": false,
+    "partnerTask": false
+  },
+  { 
+    "assignee": {
+      "president": false,
+      "vicepresident": true,
+      "treasurer": true,
+      "secretary": false
+    },
+    "task": "Complete budget for the year",
+    "complete": false,
+    "partnerTask": true
+  }
 ]
 
 const server = http.createServer( function( request,response ) {
@@ -27,9 +57,14 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
+  } else if (request.url === "/data") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(appdata));
+  } else{
     sendFile( response, filename )
   }
+
+
 }
 
 const handlePost = function( request, response ) {
@@ -40,9 +75,23 @@ const handlePost = function( request, response ) {
   })
 
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    dataJson = JSON.parse( dataString )
+    let partnerTaskTracker = 0
+    for (const role in dataJson.assignee) {
+      if (dataJson.assignee[role]) {
+        partnerTaskTracker += 1
+      }
+    }
+    console.log(partnerTaskTracker)
+    if (partnerTaskTracker > 1) {
+      dataJson.partnerTask = true
+    } else {
+      dataJson.partnerTask = false
+    }
 
-    // ... do something with the data here!!!
+    // console.log( "New Data Received: " )
+    // console.log( dataString )
+    appdata.push( JSON.parse( dataString ) )
 
     response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
     response.end("test")
@@ -70,5 +119,6 @@ const sendFile = function( response, filename ) {
      }
    })
 }
+
 
 server.listen( process.env.PORT || port )

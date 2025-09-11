@@ -23,6 +23,6 @@ For my project, I decided to implement a simple to-do list. To enter a task, use
 
 ## Design/UX
 1. I interviewed two of my friends: Grace Kidd and Max Gordon.
-2. Grace was able to complete all the tasks I asked of her, but did have some questiosn while I was giving instructions. For example, I asked her to add a task and she was wondering what the High/Medium/Low was.
-3. Even though the priority wasn't explicitly labeled, I was surprised that Grace was able to determine what the priority was.
-4. I would add a functionality that allows the user to select their own deadline. Additionally, I would add headers to the creation section for tasks to make it clearer what each category means.
+2. Grace was able to complete all the tasks I asked of her, but did have some questiosn while I was giving instructions. For example, I asked her to add a task and she was wondering what the High/Medium/Low was. Max was able to complete everything no problem.
+3. Even though the priority wasn't explicitly labeled, I was surprised that Grace was able to determine what the priority was. Max surprised me with some of the design element suggestions he made.
+4. I would add a functionality that allows the user to select their own deadline. Additionally, I would add headers to the creation section for tasks to make it clearer what each category means. Following Max's suggestions, I think it would be good to make the delete button a trashcan and the edit button a pencil so it is more visual.

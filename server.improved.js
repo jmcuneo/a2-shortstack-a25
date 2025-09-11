@@ -9,9 +9,9 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { "record": "pacman", "year": 2007, "holder": "Leona Zwart", "currentlyHeld": true },
+  { "record": "galaga", "year": 2006, "holder": "Alex Olsen", "currentlyHeld": true },
+  { "record": "snake", "year": 2006, "holder": "Valerie Bellefontaine", "currentlyHeld": true} 
 ]
 
 const server = http.createServer( function( request,response ) {
@@ -27,6 +27,9 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
+  }else if (request.url === "/data") {
+    response.writeHead(200, { "Content-Type": "application/json"})
+    response.end(JSON.stringify(appdata))
   }else{
     sendFile( response, filename )
   }
@@ -42,10 +45,60 @@ const handlePost = function( request, response ) {
   request.on( "end", function() {
     console.log( JSON.parse( dataString ) )
 
-    // ... do something with the data here!!!
+    if(request.url === "/submit") {
+      try {
+        const newRecord = JSON.parse(dataString)
+        newRecord.year = Number(newRecord.year)
+        newRecord.currentlyHeld = false
+        appdata.forEach(record => {
+          if ((newRecord.record === record.record) && (newRecord.year >= record.year) && (record.currentlyHeld === true)) {
+            newRecord.currentlyHeld = true
+            record.currentlyHeld = false
+          }
+        });
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+        appdata.push(newRecord)
+        console.log("New:", appdata)
+
+        response.writeHead(200, {"Content-Type": "text/plain"})
+        response.end("Record added!")
+      } catch (err) {
+        console.error("JSON Parsing Error:", err)
+        response.writeHead(400, {"Content-Type": "text/plain"})
+        response.end("Invalid JSON")
+      }
+    }
+
+    if(request.url === "/expunge") {
+      try {
+        const newRecord = JSON.parse(dataString)
+          const index = appdata.findIndex(record => (record.record === newRecord.record) && (record.holder === newRecord.holder) && (record.year === newRecord.year))
+          if (index !== -1) {
+            const wasHeld = appdata[index].currentlyHeld
+            appdata.splice(index,1)
+
+            if (wasHeld) {
+              let recent = -1
+              let bestYear = -Infinity
+              appdata.forEach((record,i) => {
+                if (record.record === newRecord.record && record.year > bestYear) {
+                  bestYear = record.year
+                  recent = i
+                }
+              })
+              if (recent !== -1) appdata[recent].currentlyHeld = true
+            }
+          } else {
+            console.log("Error: Entry Not Found")
+          }
+        response.writeHead(200, {"Content-Type": "text/plain"})
+        response.end("Record removed(or invalid response and nothing happened lol)!")
+      } catch (err) {
+        console.error("JSON Parsing Error:", err)
+        response.writeHead(400, {"Content-Type": "text/plain"})
+        response.end("Invalid JSON")
+      }
+    }
   })
 }
 

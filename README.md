@@ -1,13 +1,16 @@
-Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js  
-===
+# Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js - Isabel Cruz Rivera
 
-Due: Monday, September 8, 2025, by 11:59 PM.
+## To-Do List Functionalities
+For my project, I decided to implement a simple to-do list. To enter a task, users should input the name of the task, select the priority, and hit enter. Users can delete task entries by clicking "Delete" and can modify the task name/priority by clicking "Modify". I decided to create a derived field of deadline - tasks of Low priority are due in 3 days, tasks of medium priority are due in 2, and tasks of high priority are due in 1.
 
-This assignment aims to introduce you to creating a prototype two-tiered web application. 
-Your application will include the use of HTML, CSS, JavaScript, and Node.js functionality, with active communication between the client and the server over the life of a user session.
+## HTML Achievements
+1. I use an HTML form to get the user input for the task.
+2. The result page in on the same page as the input page.
+3. 
 
-Baseline Requirements
----
+
+## Functionalities
+All functionalities specified are implemented within this project.
 
 There is a large range of application areas and possibilities that meet these baseline requirements. 
 Try to make your application do something useful! A todo list, storing / retrieving high scores for a very simple game... have a little fun with it.

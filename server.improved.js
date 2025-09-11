@@ -8,17 +8,48 @@ const http = require( "http" ),
       dir  = "public/",
       port = 3000
 
+// Database for expenses
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { "description": "Groceries", "amount": 85.50, "category": "Food", "date": "2025-09-01", "budgetStatus": "within" },
+  { "description": "Gas", "amount": 45.00, "category": "Transportation", "date": "2025-09-02", "budgetStatus": "within" },
+  { "description": "Coffee", "amount": 4.75, "category": "Food", "date": "2025-09-03", "budgetStatus": "within" }
 ]
+
+// Budget limits 
+const budgetLimits = {
+  "Food": 300,
+  "Transportation": 200,
+  "Entertainment": 150,
+  "Utilities": 250,
+  "Shopping": 200,
+  "Other": 100
+}
+
+// Function to calculate budget status
+const calculateBudgetStatus = function(category, amount) {
+  const limit = budgetLimits[category] || 100
+  const currentSpent = appdata
+    .filter(expense => expense.category === category)
+    .reduce((total, expense) => total + expense.amount, 0)
+  
+  const totalAfterNewExpense = currentSpent + amount
+  
+  if (totalAfterNewExpense > limit) {
+    return "over budget"
+  } else if (totalAfterNewExpense > limit * 0.8) {
+    return "near limit"
+  } else {
+    return "within budget"
+  }
+}
 
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
     handleGet( request, response )    
   }else if( request.method === "POST" ){
     handlePost( request, response ) 
+  }else if( request.method === "DELETE" ){
+    handleDelete( request, response )
   }
 })
 
@@ -27,7 +58,10 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
+  } else if( request.url === "/results" ) {
+    response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+    response.end( JSON.stringify( appdata ) )
+  } else {
     sendFile( response, filename )
   }
 }
@@ -40,12 +74,46 @@ const handlePost = function( request, response ) {
   })
 
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    const data = JSON.parse( dataString )
+    console.log( "Received data:", data )
 
-    // ... do something with the data here!!!
+    if( data.action === "add" ) {
+      const budgetStatus = calculateBudgetStatus(data.category, parseFloat(data.amount))
+      
+      const newExpense = {
+        description: data.description,
+        amount: parseFloat(data.amount),
+        category: data.category,
+        date: data.date,
+        budgetStatus: budgetStatus
+      }
+      
+      appdata.push(newExpense)
+      
+      response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+      response.end( JSON.stringify( appdata ) )
+    }
+  })
+}
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+const handleDelete = function( request, response ) {
+  let dataString = ""
+
+  request.on( "data", function( data ) {
+      dataString += data 
+  })
+
+  request.on( "end", function() {
+    const data = JSON.parse( dataString )
+    console.log( "Delete request:", data )
+    
+    const index = parseInt(data.index)
+    if (index >= 0 && index < appdata.length) {
+      appdata.splice(index, 1)
+    }
+    
+    response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+    response.end( JSON.stringify( appdata ) )
   })
 }
 
@@ -54,10 +122,8 @@ const sendFile = function( response, filename ) {
 
    fs.readFile( filename, function( err, content ) {
 
-     // if the error = null, then we"ve loaded the file successfully
      if( err === null ) {
-
-       // status code: https://httpstatuses.com
+        // no error, send the file
        response.writeHeader( 200, { "Content-Type": type })
        response.end( content )
 

@@ -146,6 +146,10 @@ Resources I used:
 
 - https://www.w3schools.com/jsref/jsref_trim_string.asp 
 
+styling:
+- https://www.w3schools.com/css/tryit.asp?filename=trycss_forms
+- https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns 
+
 AI Use: Used Copilot for general syntax questions for Javascript. Was having issues getting the delete button to work so I used it to debug for that as well. 
 
 Notes: 

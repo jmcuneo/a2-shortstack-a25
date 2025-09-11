@@ -1,18 +1,59 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <title>CS4241 Assignment 2</title>
-    <meta charset="utf-8">
-    <script src="js/main.js"></script>
-    <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
-  </head>
-  <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <title>Assignment 2</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+  <h1 class="site-title">Gino Hills Barbershop Pricing</h1>
+
+  <section class="input-card">
+    <label for="service" class="label-big">Service</label>
+    <select id="service" name="service"></select>
+
+    <label for="tip" class="label-big">Tip %</label>
+    <input id="tip" name="tip" type="number" min="0" max="100" value="12" />
+
+    <button type="submit" form="ticketForm">Add to Cart</button>
+  </section>
+
+  <section class="tickets-card">
+    <h2>Cart</h2>
+    <table id="ticketsTable">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Base</th>
+            <th>Tip %</th>
+            <th>Subtotal</th>
+            <th>Tax</th>
+            <th>Tip</th>
+            <th>Total</th>
+            <th>Dur</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="right">Totals</td>
+            <td id="sumSubtotal">—</td>
+            <td id="sumTax">—</td>
+            <td id="sumTip">—</td>
+            <td id="sumTotal">—</td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+</body>
 </html>

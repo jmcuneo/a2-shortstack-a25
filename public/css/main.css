@@ -1,4 +1,136 @@
 body {
-  background:black;
-  color:white;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #008348; /* Celtics colors used throughout */
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header, main, footer {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  color: white;
+  text-align: center;
+}
+
+#carForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-left: 4px solid #BA9653;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #008348;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #008348;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  align-self: flex-end;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #006b3a;
+}
+
+button.update {
+  background-color: #BA9653;
+}
+
+button.update:hover {
+  background-color: #a58245;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #008348;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f8f8f8;
+}
+
+tr:hover {
+  background-color: #f0f7e6;
+}
+
+button.edit {
+  background-color: #4CAF50;
+  padding: 5px 10px;
+  font-size: 14px;
+  margin-right: 5px;
+}
+
+button.edit:hover {
+  background-color: #45a049;
+}
+
+button.delete {
+  background-color: #f44336;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+button.delete:hover {
+  background-color: #d32f2f;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 20px;
+  color: white;
 }

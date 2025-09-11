@@ -1,4 +1,63 @@
 body {
-  background:black;
-  color:white;
+    font-family: sans-serif;
+    margin: 40px auto;
+    max-width: 650px;
+    font-size: 18px;
+    color: #444;
+    background-color: #eee;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: middle;
+}
+
+form {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+input, button {
+    display: block;
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    background-color: #5cb85c;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+table input {
+    width: 100%;
+    display: inline-block;
+    margin: 0;
+    padding: 5px;
+    font-size: 14px;
+}
+
+table button {
+    width: auto;
+    display: inline-block;
+    margin: 2px;
+    padding: 5px 10px;
+    font-size: 12px;
 }

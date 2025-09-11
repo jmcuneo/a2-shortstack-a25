@@ -7,8 +7,11 @@ const submit = async function( event ) {
   // remains to this day
   event.preventDefault()
   
-  const input = document.querySelector( "#yourname" ),
-        json = { yourname: input.value },
+  const cost = document.querySelector( "#cost" ),
+        gallons = document.querySelector( "#gallons" ),
+        total_milage = document.querySelector( "#total_milage" ),
+        date = new Date().toISOString().split('T')[0],
+        json = { cost: cost.value, gallons: gallons.value, total_milage: total_milage.value, date: date },
         body = JSON.stringify( json )
 
   const response = await fetch( "/submit", {
@@ -18,7 +21,7 @@ const submit = async function( event ) {
 
   const text = await response.text()
 
-  console.log( "text:", text )
+  console.log( "Add Data:", text )
 }
 
 window.onload = function() {

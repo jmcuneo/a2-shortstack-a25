@@ -48,7 +48,7 @@ const handlePost = function( request, response ) {
     request.on( "end", function() {
       
       // parse into json
-      json = JSON.parse(dataString);
+      const json = JSON.parse(dataString);
       if(parseInt(json["years_of_experience"]) < 1) {
         response.writeHead( 200, "OK", {"Content-Type": "text/plain" });
         response.end("Not Qualified for Job :(");

@@ -1,18 +1,42 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>CS4241 Assignment 2</title>
+    <title>Anime List</title>
     <meta charset="utf-8">
-    <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
+    <script defer src="js/main.js"></script>
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
+    <h1>Anime Tracker</h1>
+
+    <!-- Form to add anime -->
+    <form id="anime-form">
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="number" id="episodes" placeholder="Total Episodes" required>
+      <input type="number" id="watched" placeholder="Episodes Watched" required>
+      <select id="status" required>
+        <option value="Watching">Watching</option>
+        <option value="Completed">Completed</option>
+        <option value="Plan to Watch">Plan to Watch</option>
+      </select>
+      <button type="submit">Add Anime</button>
     </form>
+
+    <!-- Table for results -->
+    <table id="anime-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Episodes</th>
+          <th>Watched</th>
+          <th>Status</th>
+          <th>Progress</th>
+          <th>Category</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </body>
 </html>

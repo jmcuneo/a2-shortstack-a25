@@ -19,9 +19,8 @@ window.onload = function() {
       body: JSON.stringify({ expense_name, amount, date })
     });
 
-    const updatedExpenses = await response.json();
-
     // update table
+    const updatedExpenses = await response.json();
     renderExpenses(updatedExpenses);
 
     form.reset();
@@ -66,7 +65,9 @@ const renderExpenses = function(expenses) {
         body: JSON.stringify({ index: i})
       });
 
-      renderExpenses(expenses);
+      // update table
+      const updatedExpenses = await response.json();
+      renderExpenses(updatedExpenses);
     }
 
     tbody.appendChild(row);

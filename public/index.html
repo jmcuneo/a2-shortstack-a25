@@ -9,10 +9,40 @@
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
-  <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+  <body class="goldman-regular">
+    <h1>Team To-Do List</h1>
+    <div id="mainContent">
+      <div id="createTask">
+        <h2> Create a Task</h2>
+        <form>
+          <h3> Task </h3>
+          <input type="text" id="task"/> <br>
+          <h3> Assignee(s)</h3>
+          <input type="checkbox" id="president" name="president"> President </input><br>
+          <input type="checkbox" id="vicePresident" name="vicePresident"> Vice President </input><br>
+          <input type="checkbox" id="treasurer" name="treasurer"> Treasurer </input><br>
+          <input type="checkbox" id="secretary" name="Secretary"> Secretary </input><br> <br>
+          <button>submit</button>
+        </form>
+      </div>
+
+      <div id="viewTasks">
+        <h2> Tasks </h2>
+        <div id="taskForms">
+          <form id="presidentTasks">
+            <h3> President </h3>
+          </form>
+          <form id="vicePresidentTasks">
+            <h3> Vice President </h3>
+          </form>
+          <form id="treasurerTasks">
+            <h3> Treasurer</h3>
+          </form>
+          <form id="secretaryTasks">
+            <h3> Secretary </h3>
+          </form>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

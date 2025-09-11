@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "team-to-do-list",
+  "version": "1.0.0",
+  "description": "to do list tailored for fraternities",
+  "author": "Ryan Addeche",
   "scripts": {
     "start": "node server.improved.js"
   },

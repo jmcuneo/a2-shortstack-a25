@@ -1,4 +1,39 @@
+* {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+textarea {
+  width: 100%;
+}
+
 body {
   background:black;
   color:white;
+}
+
+table, td, th {
+  border: 1px solid white;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 10px;
+}
+
+.flex-container {
+  display: flex;
+}
+
+#todo-form{
+  margin-right: 20px;
+}
+
+#form-container {
+  width: 200px;
+  clear: both
+}
+
+#form-container input {
+  width: 100%;
+  clear: both;
 }

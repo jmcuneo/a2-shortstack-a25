@@ -3,6 +3,8 @@ This project is a fridge manager web app. Users can add ingredients with units t
 
 CSS Positioning Technique: I primarily used flexbox for layout, laying out the buttons comfortably in each form. Margin was used to center the sections.
 
+https://a2-alexanderkraemling.onrender.com/
+
 ## Technical Achievements
 - Live updates:
 When the user submits new ingredients, or deletes them, the server responds with the updated fridge data. The client immediately refreshes the display without needing a page reload.

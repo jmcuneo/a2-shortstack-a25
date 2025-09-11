@@ -4,14 +4,14 @@ const http = require("http"),
     dir = "public/",
     port = 3000;
 
-// Update initial data to include the new fields
+
 let appdata = [
   { id: 1, model: "toyota", year: 1999, mpg: 23, efficiency: "Average", age: 25 },
   { id: 2, model: "honda", year: 2004, mpg: 30, efficiency: "Good", age: 20 },
   { id: 3, model: "ford", year: 1987, mpg: 14, efficiency: "Poor", age: 37 }
 ];
 
-// Helper function to calculate derived fields
+
 const calculateDerivedFields = (data) => {
   let efficiencyCategory;
   if (data.mpg >= 40) {
@@ -34,7 +34,6 @@ const calculateDerivedFields = (data) => {
 };
 
 const server = http.createServer(function(request, response) {
-  // Add CORS headers to all responses
   response.setHeader('Access-Control-Allow-Origin', '*');
   response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -58,7 +57,6 @@ const handleGet = function(request, response) {
   if (request.url === "/") {
     sendFile(response, "public/index.html");
   } else if (request.url === "/api/data") {
-    // API endpoint to get data
     response.writeHead(200, { "Content-Type": "application/json" });
     response.end(JSON.stringify(appdata));
   } else {
@@ -82,10 +80,8 @@ const handlePost = function(request, response) {
         response.writeHead(200, { "Content-Type": "application/json" });
         response.end(JSON.stringify(appdata));
       } else if (incomingData.action === "add") {
-        // Calculate derived fields
         const derivedFields = calculateDerivedFields(incomingData);
 
-        // Create new item with unique ID
         const newId = appdata.length > 0 ? Math.max(...appdata.map(item => item.id)) + 1 : 1;
 
         const newItem = {
@@ -97,10 +93,9 @@ const handlePost = function(request, response) {
           age: derivedFields.age
         };
 
-        // Add to our data store
         appdata.push(newItem);
 
-        // Return success with the updated data
+
         response.writeHead(200, { "Content-Type": "application/json" });
         response.end(JSON.stringify({
           success: true,
@@ -108,7 +103,7 @@ const handlePost = function(request, response) {
           message: "Item added successfully"
         }));
       } else if (incomingData.action === "update") {
-        // Handle update action
+
         const index = appdata.findIndex(item => item.id === parseInt(incomingData.id));
 
         if (index === -1) {
@@ -118,10 +113,10 @@ const handlePost = function(request, response) {
             message: "Item not found"
           }));
         } else {
-          // Calculate derived fields
+
           const derivedFields = calculateDerivedFields(incomingData);
 
-          // Update the item
+    
           appdata[index] = {
             id: parseInt(incomingData.id),
             model: incomingData.model,
@@ -139,7 +134,6 @@ const handlePost = function(request, response) {
           }));
         }
       } else if (incomingData.action === "delete") {
-        // Handle delete action
         const index = appdata.findIndex(item => item.id === parseInt(incomingData.id));
 
         if (index === -1) {
@@ -158,7 +152,6 @@ const handlePost = function(request, response) {
           }));
         }
       } else {
-        // Unknown action
         response.writeHead(400, { "Content-Type": "application/json" });
         response.end(JSON.stringify({
           success: false,

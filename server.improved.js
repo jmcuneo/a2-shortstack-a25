@@ -9,9 +9,7 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  // server data to store 
 ]
 
 const server = http.createServer( function( request,response ) {
@@ -28,7 +26,13 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
+  }
+  else if( request.url === "/data" ) {
+    // when requesting server data, retrieve `appdata`
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(appdata));
+  }
+  else{
     sendFile( response, filename )
   }
 }
@@ -42,14 +46,16 @@ const handlePost = function( request, response ) {
     })
 
     request.on( "end", function() {
-      console.log( JSON.parse( dataString ) )
-
-      // ... do something with the data here!!!
+      
+      // parse into json
       json = JSON.parse(dataString);
-      console.log(json["name"]);  
-      console.log(json["programming_language"]);
-      console.log(json["years_of_experience"]); 
+      if(parseInt(json["years_of_experience"]) < 1) {
+        response.writeHead( 200, "OK", {"Content-Type": "text/plain" });
+        response.end("Not Qualified for Job :(");
+        return;
+      }
 
+      // determine job level type from experience
       const experience = parseInt(json["years_of_experience"]);
       let job_level;
       if(experience <= 2) {
@@ -62,12 +68,21 @@ const handlePost = function( request, response ) {
         job_level = "senior";
       }
 
-      console.log(job_level);
-      response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-      response.end("test")
+      // take derived job level and other data and push to json server data
+      appdata.push({
+        "name": json["name"], 
+        "programming_language": json["programming_language"],
+        "years_of_experience": parseInt(json["years_of_experience"]),
+        "job_type": job_level
+      });
+
+      // send response back to client with success result
+      response.writeHead( 200, "OK", {"Content-Type": "text/plain" });
+      response.end("Job App Completed!");
     })
   }
   else {
+    // send back to client error status
     response.writeHead(405, { "Content-Type": "text/plain" })
     response.end("POST invalid for " + request.url)
   }

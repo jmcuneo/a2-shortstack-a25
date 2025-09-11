@@ -1,12 +1,12 @@
 {
-  "name": "",
-  "version": "",
+  "name": "a2-amandalongo-a25",
+  "version": "1.0.0",
   "description": "",
   "author": "",
   "scripts": {
     "start": "node server.improved.js"
   },
   "dependencies": {
-    "mime": "^2.6.0"
+    "mime": "^3.0.0"
   }
 }

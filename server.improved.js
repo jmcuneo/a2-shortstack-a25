@@ -3,16 +3,50 @@ const http = require( "http" ),
       // IMPORTANT: you must run `npm install` in the directory for this assignment
       // to install the mime library if you"re testing this on your local machine.
       // However, Glitch will install it automatically by looking in your package.json
-      // file.
+      // file. [DONE]
+      path = require ("path"),
       mime = require( "mime" ),
-      dir  = "public/",
-      port = 3000
+      dir  = "public/";
+const port = process.env.PORT || 3000;
 
+
+let nextId = 1;
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { id: nextId++, model: "toyota", year: 1999, mpg: 23 },
+  { id: nextId++, model: "honda",  year: 2004, mpg: 30 },
+  { id: nextId++, model: "ford",   year: 1987, mpg: 14 }
 ]
+
+//----------- Helper Functions -----------
+
+function withDerived(row) { //Determins age from the "year" field
+  const currentYear = new Date().getFullYear();
+  return { ...row, age: currentYear - Number(row.year)}; //age can be negative (I might need to add a checker)
+}
+
+function sendJSON(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(body);
+}
+
+function sendText(res, status, text) {
+  res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end(text);
+}
+
+function readBody(req) {
+  return new Promise((resolve) => {
+    let raw = "";
+    req.on("data", chunk => (raw += chunk));
+    req.on("end", () => {
+      try { resolve(JSON.parse(raw || "{}")); }
+      catch { resolve({ _raw: raw }); }
+    });
+  });
+}
+
+//----------------------------------------
 
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
@@ -23,14 +57,17 @@ const server = http.createServer( function( request,response ) {
 })
 
 const handleGet = function( request, response ) {
-  const filename = dir + request.url.slice( 1 ) 
-
-  if( request.url === "/" ) {
-    sendFile( response, "public/index.html" )
-  }else{
-    sendFile( response, filename )
+  if (request.url === "/api/entries") {
+    return sendJSON(response, 200, appdata.map(withDerived));
   }
+  if( request.url === "/" || request.url === "/index.html") {
+    return sendFile( response, "public/index.html" )
+  }
+
+  const filename = dir + request.url.slice( 1 )
+  return sendFile(response, filename)
 }
+
 
 const handlePost = function( request, response ) {
   let dataString = ""
@@ -42,7 +79,33 @@ const handlePost = function( request, response ) {
   request.on( "end", function() {
     console.log( JSON.parse( dataString ) )
 
-    // ... do something with the data here!!!
+    let body = {}
+    try { body = JSON.parse( dataString || "{}" ) } catch { body = {} }
+    
+    //--ADD Handler (server) --------------
+    if ( request.url === "/api/entries" ) {
+      const { model, year, mpg } = body || {}
+      const base = { id: nextId++, model: String(model), year: +year, mpg: +mpg }
+      const full = withDerived(base)
+      appdata.push(full)
+
+      return sendJSON( response, 201, full )
+    }
+
+    //--DELETE Handler (server) --------------
+    if (request.url === "/api/delete") {
+      const id = Number(body && body.id);
+      const idx = appdata.findIndex(r => Number(r.id) === id);
+
+      if (idx === -1){ //in case ID doesn't exist
+        return sendJSON(response, 404, { error: "Item not found" });
+      }
+
+      const removed = appdata.splice(idx, 1)[0];
+      return sendJSON(response, 200, removed);
+    }
+
+    console.log( body )
 
     response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
     response.end("test")
@@ -54,7 +117,6 @@ const sendFile = function( response, filename ) {
 
    fs.readFile( filename, function( err, content ) {
 
-     // if the error = null, then we"ve loaded the file successfully
      if( err === null ) {
 
        // status code: https://httpstatuses.com
@@ -71,4 +133,7 @@ const sendFile = function( response, filename ) {
    })
 }
 
-server.listen( process.env.PORT || port )
+//server.listen( process.env.PORT || port )
+server.listen(process.env.PORT || port, () => {
+  console.log(`Server listening on http://localhost:${port}`);
+});

@@ -5,6 +5,3 @@ This project runs a small guessing game by accepting user input through a form. 
 
 ## Technical Achievements
 - **Tech Achievement 1**: My program shows live updates of the data every time a guess is inputted. Additionally, it resets the form as a nice quality of life touch.
-
-### Design/Evaluation Achievements
-- **Design Achievement 1**: 

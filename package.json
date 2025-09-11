@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "a2-RileyMeyers",
+  "version": "1.0.0",
+  "description": "Car Inventory Management System for Assignment 2",
+  "author": "Riley Meyers",
   "scripts": {
     "start": "node server.improved.js"
   },

@@ -10,9 +10,36 @@
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+    <h1>A.T.A (Another TODO App)</h1>
+    <div class="flex-container">
+      <div id="form-container">
+        <form id="todo-form">
+          <p>
+            <label>Title</label>
+            <input type="text" id="title" value=""/>
+          </p>
+          <p>
+            <label>Description</label>
+            <textarea id="description" value=""></textarea>
+          </p>
+          <p>
+            <label>Due Date</label>
+            <input type="date" id="date" value=""/>
+          </p>
+          <button id="submit-button">submit</button>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <table id="results-table">
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Due Date</th>
+          <th>Urgency</th>
+          <th>Actions</th>
+        </tr>
+      </table>
+    </div>
   </body>
 </html>

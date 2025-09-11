@@ -22,6 +22,8 @@ const submit = async function( event ) {
   const text = await response.text()
 
   console.log( "Add Data:", text )
+  
+  window.location.href = "/results.html"
 }
 
 window.onload = function() {

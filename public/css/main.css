@@ -1,4 +1,86 @@
+/*
+  Global Styles
+*/
 body {
-  background:black;
-  color:white;
+  background:rgb(137, 167, 153);
+  font-family: 'Roboto Mono', monospace;
+  color:rgb(253, 253, 253);
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/*
+  Form Styling
+*/
+form#expense_form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 300px;
+  padding: 20px;
+  background-color: rgb(180, 194, 212);
+  margin: auto;
+  border-radius: 10px;
+  outline: 5px rgb(105, 122, 161);
+  color: rgb(253, 253, 253);
+}
+
+/* Form header */
+form#expense_form h2 {
+  align-self: center;
+  color: rgb(253, 253, 253);
+}
+
+/* label + input */
+form#expense_form .form-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items:center;
+  margin-bottom: 15px;
+  color: rgb(253, 253, 253);
+}
+
+/* submit button */
+form#expense_form input[type="submit"] {
+  align-self: center;
+  border-radius: 5px;
+  border-color: rgb(105, 122, 161);
+  color: rgb(105, 122, 161);
+  background-color: rgb(253, 253, 253);
+}
+form#expense_form input[type="submit"]:hover {
+  align-self: center;
+  border-radius: 5px;
+  border-color: rgb(253, 253, 253);
+  color: rgb(253, 253, 253);
+  background-color: rgb(105, 122, 161);
+}
+
+
+/*
+  Table Styling
+*/
+#expenses_table {
+  width: 100%;
+  margin: 25px auto;
+  border-collapse: collapse;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 16px;
+}
+
+#expenses_table thead {
+  background-color: rgb(105, 122, 161);
+  color: rgb(253, 253, 253);
+}
+
+/* Alternating row colors */
+#expenses_table tbody tr:nth-child(even) {
+  background-color: rgb(180, 194, 212);
+}
+#expenses_table tbody tr:nth-child(odd) {
+  background-color: rgb(210, 218, 229);
+}
+#expenses_table tbody tr td:not(:last-child) {
+  color: rgb(105, 122, 161);
 }

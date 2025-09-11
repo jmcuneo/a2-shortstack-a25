@@ -1,27 +1,61 @@
 // FRONT-END (CLIENT) JAVASCRIPT HERE
 
-const submit = async function( event ) {
-  // stop form submission from trying to load
-  // a new .html page for displaying results...
-  // this was the original browser behavior and still
-  // remains to this day
-  event.preventDefault()
-  
-  const input = document.querySelector( "#yourname" ),
-        json = { yourname: input.value },
-        body = JSON.stringify( json )
+window.onload = function() {
+  const form = document.querySelector("#expense_form");
+  const resultsContainer = document.querySelector("#result");
 
-  const response = await fetch( "/submit", {
-    method:"POST",
-    body 
-  })
+  // handle form submission
+  form.onsubmit = async function(event) {
+    event.preventDefault();
 
-  const text = await response.text()
+    const expense_name = document.querySelector("#expense_name").value;
+    const amount = parseFloat(document.querySelector("#amount").value);
+    const date = document.querySelector("#date").value;
 
-  console.log( "text:", text )
+    // send new expense to server
+    const response = await fetch("/add-expense", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expense_name, amount, date })
+    });
+
+    const updatedExpenses = await response.json();
+
+    // update table
+    renderExpenses(updatedExpenses);
+
+    form.reset();
+  };
+
+  fetch("/get-expenses")
+    .then(res => res.json())
+    .then(expenses => renderExpenses(expenses));
 }
 
-window.onload = function() {
-   const button = document.querySelector("button");
-  button.onclick = submit;
+const renderExpenses = function(expenses) {
+  const tbody = document.querySelector("#expenses_table tbody");
+  tbody.innerHTML = "";
+
+  expenses.forEach(exp => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${exp.expense_name}</td>
+      <td>${exp.amount.toFixed(2)}</td>
+      <td>${exp.date}</td>
+      <td>${exp.type}</td>
+    `;
+
+    // set color of type based on last cell
+    const lastCell = row.querySelector("td:last-child");
+    
+    if (exp.type.toLowerCase() === "positive") {
+      lastCell.style.color = "rgb(86, 176, 72)";
+      lastCell.style.fontWeight = "bold";
+    } else if (exp.type.toLowerCase() === "negative") {
+      lastCell.style.color = "rgb(201, 39, 39)"; 
+      lastCell.style.fontWeight = "bold";
+    }
+
+    tbody.appendChild(row);
+  });
 }

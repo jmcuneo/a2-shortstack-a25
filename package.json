@@ -2,7 +2,7 @@
   "name": "",
   "version": "",
   "description": "",
-  "author": "",
+  "author": "Grace Mahoney",
   "scripts": {
     "start": "node server.improved.js"
   },

@@ -1,3 +1,5 @@
+const { json } = require("stream/consumers")
+
 const http = require( "http" ),
       fs   = require( "fs" ),
       // IMPORTANT: you must run `npm install` in the directory for this assignment
@@ -8,10 +10,10 @@ const http = require( "http" ),
       dir  = "public/",
       port = 3000
 
-const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+const expenses = [
+  { "expense_name": "groceries", "amount": 75.50, "date": "2025-08-01", type: "negative" },
+  { "expense_name": "salary", "amount": 120.00, "date": "2025-08-05", type: "positive"},
+  { "expense_name": "coffee", "amount": 5.50, "date": "2025-08-05", type: "negative" }
 ]
 
 const server = http.createServer( function( request,response ) {
@@ -27,7 +29,10 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
+  }else if( request.url === "/get-expenses") {
+    response.writeHead(200, "OK", { "Content-Type": "application/json"});
+    response.end(JSON.stringify(expenses));
+  } else {
     sendFile( response, filename )
   }
 }
@@ -43,9 +48,16 @@ const handlePost = function( request, response ) {
     console.log( JSON.parse( dataString ) )
 
     // ... do something with the data here!!!
+    if (request.url === "/add-expense") {
+      const newExpense = JSON.parse(dataString)
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+      newExpense.type = newExpense.amount >= 0 ? "positive" : "negative";
+
+      expenses.push(newExpense);
+
+      response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+      response.end(JSON.stringify(expenses));
+    }
   })
 }
 

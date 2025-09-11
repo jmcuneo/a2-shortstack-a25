@@ -1,74 +1,186 @@
-const http = require( "http" ),
-      fs   = require( "fs" ),
-      // IMPORTANT: you must run `npm install` in the directory for this assignment
-      // to install the mime library if you"re testing this on your local machine.
-      // However, Glitch will install it automatically by looking in your package.json
-      // file.
-      mime = require( "mime" ),
-      dir  = "public/",
-      port = 3000
+const http = require("http"),
+    fs = require("fs"),
+    mime = require("mime"),
+    dir = "public/",
+    port = 3000;
 
-const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
-]
 
-const server = http.createServer( function( request,response ) {
-  if( request.method === "GET" ) {
-    handleGet( request, response )    
-  }else if( request.method === "POST" ){
-    handlePost( request, response ) 
+let appdata = [
+  { id: 1, model: "toyota", year: 1999, mpg: 23, efficiency: "Average", age: 25 },
+  { id: 2, model: "honda", year: 2004, mpg: 30, efficiency: "Good", age: 20 },
+  { id: 3, model: "ford", year: 1987, mpg: 14, efficiency: "Poor", age: 37 }
+];
+
+
+const calculateDerivedFields = (data) => {
+  let efficiencyCategory;
+  if (data.mpg >= 40) {
+    efficiencyCategory = "Excellent";
+  } else if (data.mpg >= 30) {
+    efficiencyCategory = "Good";
+  } else if (data.mpg >= 20) {
+    efficiencyCategory = "Average";
+  } else {
+    efficiencyCategory = "Poor";
   }
-})
 
-const handleGet = function( request, response ) {
-  const filename = dir + request.url.slice( 1 ) 
+  const currentYear = new Date().getFullYear();
+  const carAge = currentYear - parseInt(data.year);
 
-  if( request.url === "/" ) {
-    sendFile( response, "public/index.html" )
-  }else{
-    sendFile( response, filename )
+  return {
+    efficiency: efficiencyCategory,
+    age: carAge
+  };
+};
+
+const server = http.createServer(function(request, response) {
+  response.setHeader('Access-Control-Allow-Origin', '*');
+  response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (request.method === 'OPTIONS') {
+    response.writeHead(200);
+    response.end();
+    return;
   }
-}
 
-const handlePost = function( request, response ) {
-  let dataString = ""
+  if (request.method === "GET") {
+    handleGet(request, response);
+  } else if (request.method === "POST") {
+    handlePost(request, response);
+  }
+});
 
-  request.on( "data", function( data ) {
-      dataString += data 
-  })
+const handleGet = function(request, response) {
+  const filename = dir + request.url.slice(1);
 
-  request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+  if (request.url === "/") {
+    sendFile(response, "public/index.html");
+  } else if (request.url === "/api/data") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(appdata));
+  } else {
+    sendFile(response, filename);
+  }
+};
 
-    // ... do something with the data here!!!
+const handlePost = function(request, response) {
+  let dataString = "";
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
-  })
-}
+  request.on("data", function(data) {
+    dataString += data;
+  });
 
-const sendFile = function( response, filename ) {
-   const type = mime.getType( filename ) 
+  request.on("end", function() {
+    try {
+      console.log("Received data:", dataString);
+      const incomingData = JSON.parse(dataString);
 
-   fs.readFile( filename, function( err, content ) {
+      if (incomingData.action === "get") {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify(appdata));
+      } else if (incomingData.action === "add") {
+        const derivedFields = calculateDerivedFields(incomingData);
 
-     // if the error = null, then we"ve loaded the file successfully
-     if( err === null ) {
+        const newId = appdata.length > 0 ? Math.max(...appdata.map(item => item.id)) + 1 : 1;
 
-       // status code: https://httpstatuses.com
-       response.writeHeader( 200, { "Content-Type": type })
-       response.end( content )
+        const newItem = {
+          id: newId,
+          model: incomingData.model,
+          year: parseInt(incomingData.year),
+          mpg: parseFloat(incomingData.mpg),
+          efficiency: derivedFields.efficiency,
+          age: derivedFields.age
+        };
 
-     }else{
+        appdata.push(newItem);
 
-       // file not found, error code 404
-       response.writeHeader( 404 )
-       response.end( "404 Error: File Not Found" )
 
-     }
-   })
-}
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({
+          success: true,
+          data: appdata,
+          message: "Item added successfully"
+        }));
+      } else if (incomingData.action === "update") {
 
-server.listen( process.env.PORT || port )
+        const index = appdata.findIndex(item => item.id === parseInt(incomingData.id));
+
+        if (index === -1) {
+          response.writeHead(404, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({
+            success: false,
+            message: "Item not found"
+          }));
+        } else {
+
+          const derivedFields = calculateDerivedFields(incomingData);
+
+    
+          appdata[index] = {
+            id: parseInt(incomingData.id),
+            model: incomingData.model,
+            year: parseInt(incomingData.year),
+            mpg: parseFloat(incomingData.mpg),
+            efficiency: derivedFields.efficiency,
+            age: derivedFields.age
+          };
+
+          response.writeHead(200, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({
+            success: true,
+            data: appdata,
+            message: "Item updated successfully"
+          }));
+        }
+      } else if (incomingData.action === "delete") {
+        const index = appdata.findIndex(item => item.id === parseInt(incomingData.id));
+
+        if (index === -1) {
+          response.writeHead(404, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({
+            success: false,
+            message: "Item not found"
+          }));
+        } else {
+          appdata.splice(index, 1);
+          response.writeHead(200, { "Content-Type": "application/json" });
+          response.end(JSON.stringify({
+            success: true,
+            data: appdata,
+            message: "Item deleted successfully"
+          }));
+        }
+      } else {
+        response.writeHead(400, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({
+          success: false,
+          message: "Unknown action type"
+        }));
+      }
+    } catch (error) {
+      console.error("Error parsing JSON:", error);
+      response.writeHead(400, { "Content-Type": "application/json" });
+      response.end(JSON.stringify({
+        success: false,
+        message: "Invalid JSON format"
+      }));
+    }
+  });
+};
+
+const sendFile = function(response, filename) {
+  const type = mime.getType(filename);
+
+  fs.readFile(filename, function(err, content) {
+    if (err === null) {
+      response.writeHeader(200, { "Content-Type": type });
+      response.end(content);
+    } else {
+      response.writeHeader(404);
+      response.end("404 Error: File Not Found");
+    }
+  });
+};
+
+server.listen(process.env.PORT || port);

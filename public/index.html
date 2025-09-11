@@ -1,18 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>CS4241 Assignment 2</title>
-    <meta charset="utf-8">
-    <script src="js/main.js"></script>
-    <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
-  </head>
-  <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Inventory Management</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Car Inventory Management</h1>
+</header>
+
+<main>
+  <form id="carForm">
+    <div class="form-group">
+      <label for="model">Model:</label>
+      <input type="text" id="model" name="model" required>
+    </div>
+
+    <div class="form-group">
+      <label for="year">Year:</label>
+      <input type="number" id="year" name="year" required min="1900" max="2099">
+    </div>
+
+    <div class="form-group">
+      <label for="mpg">MPG:</label>
+      <input type="number" id="mpg" name="mpg" required min="0" step="0.1">
+    </div>
+
+    <button type="submit">Add Car</button>
+  </form>
+
+  <section>
+    <h2>Car List</h2>
+    <div class="table-container">
+      <table id="carTable">
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Model</th>
+          <th>Year</th>
+          <th>MPG</th>
+          <th>Efficiency</th>
+          <th>Age</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Data will be inserted here by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Car Inventory Management System - Assignment 2</p>
+</footer>
+</body>
 </html>

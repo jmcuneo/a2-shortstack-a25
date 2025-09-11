@@ -1,5 +1,6 @@
 
 ## Your Web Application Title
+Hosted at https://a2-ryanaddeche.onrender.com/
 My project is a team to do list tailored for fraternities. In the create a task section the user can type a task into the textbox, assign the task to one or multiple officers and then submit the task using the submit button. The task submitted will then appear under the assigned officers section in the tasks section.
 
 ## Technical Achievements
@@ -11,7 +12,7 @@ My project is a team to do list tailored for fraternities. In the create a task 
 - **Design Achievement 1**: 
 1. Bowen
 2. The user wished for the ability to remove tasks when they were completed.
-3. They mentioned that if a task was assigned to multiple officers they were not able to check off both boxes at once with one click. I originally thought that after two officers collaborated on what they each need to do for a task, one would technically be able to complete a task without the other finishing their portion of the task.
+3. They mentioned that if a task was assigned to multiple officers they were not able to check off both boxes at once with one click. I originally thought that after two officers collaborated on what they each need to do for a task, one would technically be able to complete a task without the other finishing their portion of the task. Also, I was not aware that deleting tasks was apart of the requirement! I am too close to the deadline so I am going to have to take the hit on points.
 4. I would add the ability to remove assignments after they were completed
 
 - **Design Achievement 2**:

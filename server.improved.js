@@ -11,7 +11,7 @@ const http = require( "http" ),
       port = 3000
 
 const expenses = [
-  { "expense_name": "groceries", "amount": 75.50, "date": "2025-08-01", type: "negative" },
+  { "expense_name": "groceries", "amount": 75.50, "date": "2025-08-01", type: "negative"},
   { "expense_name": "salary", "amount": 120.00, "date": "2025-08-05", type: "positive"},
   { "expense_name": "coffee", "amount": 5.50, "date": "2025-08-05", type: "negative" }
 ]
@@ -52,9 +52,17 @@ const handlePost = function( request, response ) {
       const newExpense = JSON.parse(dataString)
 
       newExpense.type = newExpense.amount >= 0 ? "positive" : "negative";
+      newExpense.amount = Math.abs(newExpense.amount);
 
       expenses.push(newExpense);
 
+      response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+      response.end(JSON.stringify(expenses));
+    } else if (request.url === "/delete-expense") {
+      const { index } = JSON.parse(dataString);
+      if (index >= 0 && index < expenses.length) {
+        expenses.splice(index, 1);
+      }
       response.writeHead( 200, "OK", {"Content-Type": "application/json" })
       response.end(JSON.stringify(expenses));
     }

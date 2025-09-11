@@ -36,17 +36,18 @@ const renderExpenses = function(expenses) {
   const tbody = document.querySelector("#expenses_table tbody");
   tbody.innerHTML = "";
 
-  expenses.forEach(exp => {
+  expenses.forEach((exp, i) => {
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${exp.expense_name}</td>
       <td>${exp.amount.toFixed(2)}</td>
       <td>${exp.date}</td>
       <td>${exp.type}</td>
+      <td><button class="delete-btn">Delete</button></td>
     `;
 
     // set color of type based on last cell
-    const lastCell = row.querySelector("td:last-child");
+    const lastCell = row.querySelector("td:nth-child(4)");
     
     if (exp.type.toLowerCase() === "positive") {
       lastCell.style.color = "rgb(86, 176, 72)";
@@ -54,6 +55,18 @@ const renderExpenses = function(expenses) {
     } else if (exp.type.toLowerCase() === "negative") {
       lastCell.style.color = "rgb(201, 39, 39)"; 
       lastCell.style.fontWeight = "bold";
+    }
+
+    // DELETE button
+    const deleteBtn = row.querySelector(".delete-btn");
+    deleteBtn.onclick = async function() {
+      const response = await fetch("/delete-expense", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ index: i})
+      });
+
+      renderExpenses(expenses);
     }
 
     tbody.appendChild(row);

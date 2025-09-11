@@ -4,9 +4,9 @@ let currentEditId = null;
 
 const updateTable = function(cars) {
   const tableBody = document.querySelector("#carTable tbody");
-  tableBody.innerHTML = ''; // Clear current table body
+  tableBody.innerHTML = ''; 
 
-  // Check if cars is an array
+ 
   if (!Array.isArray(cars)) {
     console.error("Expected an array of cars but got:", cars);
     return;
@@ -31,29 +31,28 @@ const updateTable = function(cars) {
     tableBody.appendChild(row);
   });
 
-  // Add event listeners to edit buttons
+  
   document.querySelectorAll('.edit').forEach(button => {
     button.addEventListener('click', function() {
       const id = this.getAttribute('data-id');
       const car = cars.find(c => c.id == id);
       if (car) {
-        // Populate form with car data
         document.querySelector("#model").value = car.model;
         document.querySelector("#year").value = car.year;
         document.querySelector("#mpg").value = car.mpg;
 
-        // Change submit button to update
+        
         const submitBtn = document.querySelector("#carForm button[type='submit']");
         submitBtn.textContent = "Update Car";
         submitBtn.classList.add("update");
 
-        // Set current edit ID
+       
         currentEditId = id;
       }
     });
   });
 
-  // Add event listeners to delete buttons
+ 
   document.querySelectorAll('.delete').forEach(button => {
     button.addEventListener('click', function() {
       const id = this.getAttribute('data-id');
@@ -100,9 +99,8 @@ const addCar = async function(model, year, mpg) {
 
     const result = await response.json();
     if (result.success) {
-      // Refresh the table
       fetchCars();
-      // Reset the form
+     
       document.getElementById("carForm").reset();
     } else {
       alert("Error adding car: " + result.message);
@@ -135,9 +133,9 @@ const editCar = async function(id, model, year, mpg) {
 
     const result = await response.json();
     if (result.success) {
-      // Refresh the table
+      
       fetchCars();
-      // Reset the form and button
+      
       document.getElementById("carForm").reset();
       const submitBtn = document.querySelector("#carForm button[type='submit']");
       submitBtn.textContent = "Add Car";
@@ -205,6 +203,6 @@ window.onload = function() {
   const form = document.querySelector("#carForm");
   form.addEventListener("submit", submit);
 
-  // Fetch and display cars on load
+  
   fetchCars();
 };

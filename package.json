@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "a2-hrithikaravishankar-shortstack",
+  "version": "1.0.0",
+  "description": "Grocery list app that also counts how many days till expiration for each item",
+  "author": "Hrithika Ravishankar",
   "scripts": {
     "start": "node server.improved.js"
   },

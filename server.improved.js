@@ -23,7 +23,10 @@ const server = http.createServer( function( request,response ) {
     //added smth here
   }else if( request.method === "POST" && request.url === "/submit"){
     handlePost( request, response ) 
+  }else if( request.method === "POST" && request.url === "/delete"){
+    handleDelete(request, response)
   }
+
 })
 
 const handleGet = function( request, response ) {
@@ -67,6 +70,30 @@ const handlePost = function( request, response ) {
     // response.end("test")
     response.end(JSON.stringify(groceryList))
   })
+}
+
+const handleDelete = function(request, response) {
+  let dataString = ""
+
+  request.on( "data", function( data ) {
+      dataString += data 
+  })
+
+  request.on( "end", function() {
+    const incoming = JSON.parse(dataString)
+    const index = incoming.index
+
+    // need to check index and see if item is valid before deleting
+    if (typeof index == "number" && index >= 0 && index < groceryList.length) {
+      groceryList.splice(index, 1)
+    }
+
+    response.writeHead( 200, {"Content-Type": "application/json" })
+    // response.end("test")
+    response.end(JSON.stringify(groceryList))
+  
+  })
+
 }
 
 const sendFile = function( response, filename ) {

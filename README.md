@@ -146,3 +146,6 @@ Resources I used:
 
 - https://www.w3schools.com/jsref/jsref_trim_string.asp 
 
+AI Use: Used Copilot for general syntax questions for Javascript. Was having issues getting the delete button to work so I used it to debug for that as well. 
+
+Notes: 

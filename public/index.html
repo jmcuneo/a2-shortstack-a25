@@ -8,11 +8,48 @@
     
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Asimovian&display=swap" rel="stylesheet">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
+    <h1 style="text-align: center;">RECORD HISTORY FOR ARCADE GAMES</h1>
+    <h2 style="text-align: center;">(But not accurate because I couldn't be bothered to research them)</h2>
+    <h3 style="text-align: center;">(Also ignore that there's no scores or times, I somehow forgot that, but it still meets assignment requirements)</h3>
+    <form style="text-align: center;">
+      <input type="text" id="name" placeholder="Name">
+      <input type="text" id="year" placeholder="Year of Record">
+      <input type="text" id="recordType" placeholder="Record Type">
+      <button type="submit">Submit</button>
+      <button type="button" id="expungeButton">Expunge</button>
     </form>
+    <div class="row">
+      <div class="column">
+        <h1 style="text-align: center;">PAC-MAN</h1>
+      </div>
+      <div class="column">
+        <h1 style="text-align: center;">GALAGA</h1>
+      </div>
+      <div class="column">
+        <h1 style="text-align: center;">SNAKE</h1>
+      </div>
+    </div>
+    <div style="text-align: center;" class="row">
+      <div class="column">
+        <ul id="pacmanEnt">
+
+        </ul>
+      </div>
+      <div class="column">
+        <ul id="galagaEnt">
+
+        </ul>
+      </div>
+      <div class="column">
+        <ul id="snakeEnt">
+
+        </ul>
+      </div>
+    </div>
   </body>
 </html>

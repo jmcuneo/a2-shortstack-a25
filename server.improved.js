@@ -9,15 +9,14 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  // server data to store 
 ]
 
 const server = http.createServer( function( request,response ) {
+  console.log("INCOMING:", request.method, request.url)
   if( request.method === "GET" ) {
     handleGet( request, response )    
-  }else if( request.method === "POST" ){
+  }else if( request.method === "POST"){
     handlePost( request, response ) 
   }
 })
@@ -27,26 +26,66 @@ const handleGet = function( request, response ) {
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
+  }
+  else if( request.url === "/data" ) {
+    // when requesting server data, retrieve `appdata`
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(appdata));
+  }
+  else{
     sendFile( response, filename )
   }
 }
 
 const handlePost = function( request, response ) {
-  let dataString = ""
+  if(request.url === "/submit") { 
+    let dataString = ""
 
-  request.on( "data", function( data ) {
-      dataString += data 
-  })
+    request.on( "data", function( data ) {
+        dataString += data 
+    })
 
-  request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    request.on( "end", function() {
+      
+      // parse into json
+      const json = JSON.parse(dataString);
+      if(parseInt(json["years_of_experience"]) < 1) {
+        response.writeHead( 200, "OK", {"Content-Type": "text/plain" });
+        response.end("Not Qualified for Job :(");
+        return;
+      }
 
-    // ... do something with the data here!!!
+      // determine job level type from experience
+      const experience = parseInt(json["years_of_experience"]);
+      let job_level;
+      if(experience <= 2) {
+        job_level = "entry";
+      }
+      else if(experience <= 5) {
+        job_level = "junior";
+      }
+      else if(experience > 5) {
+        job_level = "senior";
+      }
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
-  })
+      // take derived job level and other data and push to json server data
+      appdata.push({
+        "name": json["name"], 
+        "programming_language": json["programming_language"],
+        "years_of_experience": parseInt(json["years_of_experience"]),
+        "job_type": job_level
+      });
+
+      // send response back to client with success result
+      response.writeHead( 200, "OK", {"Content-Type": "text/plain" });
+      response.end("Job App Completed!");
+    })
+  }
+  else {
+    // send back to client error status
+    response.writeHead(405, { "Content-Type": "text/plain" })
+    response.end("POST invalid for " + request.url)
+  }
 }
 
 const sendFile = function( response, filename ) {

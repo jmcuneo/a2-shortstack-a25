@@ -5,14 +5,60 @@
     <meta charset="utf-8">
     <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
-    
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Libertinus+Keyboard&display=swap" rel="stylesheet">
+
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+    <datalist id="programming-langs">
+      <option value="C/C++"></option>
+      <option value="Java"></option>
+      <option value="Python"></option>
+      <option value="HTML/CSS/JS"></option>
+      <option value="other"></option>
+    </datalist>
+    
+    <div style="
+      display: inline-block; 
+      background-color: rgb(58, 58, 58); 
+      padding: 1em;  
+      border-radius: 10px;"
+    >
+      <h3>Software Engineer Job Application:</h3>
+      <div style="display: flex;">
+        <div>
+            <h4 style="padding: 0.2em; margin: 0.75em;">Full Legal Name:</h4>
+            <h4 style="padding: 0.2em; margin: 0.75em;">CS Background:</h4>
+            <h4 style="padding: 0.2em; margin: 0.75em;">Years of Experience:</h4>
+        </div>
+        <form id="job-app-form" action="/submit" method="POST">
+          <div style="display: inline-block; flex-direction: column;">
+              <div><input style="padding: 0; margin: 0.75em;" type="text" id="name" value="your name here"></div>
+              <div><input style="padding: 0; margin: 0.75em;" type="text" id="prog-lang" list="programming-langs" placeholder="select a prog lang"></div>
+              <div><input style="padding: 0; margin: 0.75em;" type="number" id="yrs-of-exp" value="0"></div>
+          </div>
+            <button>submit</button>
+        </form>
+      </div>
+    </div>  
+    <div style="
+        display: inline-block; 
+        background-color: rgb(58, 58, 58); 
+        padding: 1em;  
+        border-radius: 10px;">
+      <h3>Applicants: (Secret Employer Info. sssh)</h3>
+      <button onclick="toggleViewableApplicantData()">Show Applicants</button>
+      <div id="applicant-container" style="
+        display: inline-block; 
+        background-color: rgb(58, 58, 58); 
+        padding: 1em;  
+        border-radius: 10px;"
+      ></div>
+    </div>
   </body>
 </html>

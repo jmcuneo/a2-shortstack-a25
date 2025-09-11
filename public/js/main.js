@@ -1,5 +1,3 @@
-// FRONT-END (CLIENT) JAVASCRIPT HERE
-
 let expenseData = [];
 
 const budgetLimits = {

@@ -1,3 +1,6 @@
+Olivia Olsen
+https://a2-oliviaolsen-a25.onrender.com
+
 ## Arcade Game Records
 This is a really simple site designed to keep track of records for you and your friends in three arcade games over the years! A lot of people reached the pinnacle a while ago, and record updates only come every few years, so this is for them. The CSS positioning is a flex grid.
 

@@ -8,19 +8,53 @@ const http = require( "http" ),
       dir  = "public/",
       port = 3000
 
+//I am in my Jojo's Bizarre adventure phase
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { "name": "Joeseph Joestar", "btitle": "Battle Tendency", "checkeddate": "2025-09-01", "returndate": "2025-09-03"},
+  { "name": "Jotaro Kujo", "btitle": "Stardust Crusaders", "checkeddate": "2025-09-03", "returndate": "2025-09-08" },
+  { "name": "Giorno Giovanna", "btitle": "Golden Wind", "checkeddate": "2025-09-08", "returndate": "2025-09-10" }
 ]
 
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
-    handleGet( request, response )    
+    if(request.url === "/getdata") {
+      response.writeHead(200, {"Content-Type": "application/json"})
+      response.end(JSON.stringify(appdata))
+    } else {
+      handleGet( request, response )
+    }    
   }else if( request.method === "POST" ){
-    handlePost( request, response ) 
+    if (request.url === "/submit") {
+      handlePost( request, response ) 
+    }
+    else if (request.url === "/delete") {
+      handleDelete( request, response ) 
+    }
   }
+
 })
+
+//if delete post is recieved 
+  const handleDelete = function(request,response) {
+    let dataString = ""
+
+    request.on("data", function(data) {
+      dataString += data
+    })
+
+    request.on( "end", function() {
+    const parsedjson = JSON.parse(dataString)
+    const index = parsedjson.index
+
+    if (index >= 0 && index < appdata.length) {
+      appdata.splice(index, 1)
+    }
+
+    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
+    response.end(JSON.stringify(appdata))
+    })
+  
+  }
 
 const handleGet = function( request, response ) {
   const filename = dir + request.url.slice( 1 ) 
@@ -40,12 +74,30 @@ const handlePost = function( request, response ) {
   })
 
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    parsedjson = JSON.parse(dataString)
+    console.log("Recieved:", parsedjson)
 
-    // ... do something with the data here!!!
+    //modify data here
+
+    //Subtracting the two dates to see how long the book was checked out
+    const checkedout = new Date(parsedjson.checkeddate)
+    const returned = new Date(parsedjson.returndate)
+
+    const subtractdates = returned - checkedout
+    const countdays = subtractdates / (1000 * 60 * 60 * 24)
+
+    const results = {
+      name: parsedjson.name,
+      btitle: parsedjson.btitle,
+      checkeddate: parsedjson.checkeddate,
+      returndate: parsedjson.returndate,
+      dayscheckedout: countdays
+    }
+
+    appdata.push(results)
 
     response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+    response.end(JSON.stringify(results))
   })
 }
 

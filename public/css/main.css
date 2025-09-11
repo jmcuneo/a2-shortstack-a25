@@ -1,4 +1,18 @@
 body {
-  background:black;
-  color:white;
+  background:rgb(37, 35, 65);
+  color:rgb(191, 255, 250);
+  font-family: "Audiowide";
+}
+table, th, td{
+  border: 1px solid white;
+  height: 30px;
+  text-align: center;
+}
+table{
+  margin-left: auto;
+  margin-right: auto;
+  width: 70%;
+}
+h1{
+  text-align: center;
 }

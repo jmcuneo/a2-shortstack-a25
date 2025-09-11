@@ -5,14 +5,42 @@
     <meta charset="utf-8">
     <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide">
     
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
+    <h1>Library Book Return</h1>
+
+    <p>Please fill out the information of the checked out book. Returned date is not required.</p>
     <form>
-      <input type="text" id="yourname" value="your name here">
+      <label for="name">Full name</label>
+      <input type="text" id="name" required><br>
+      <label for="btitle">Book Title</label>
+      <input type="text" id="btitle" required><br>
+      <label for="checkeddate">Date when Book was checked out</label>
+      <input type="date" id="checkeddate" required><br>
+      <label for="returndate">Date when Book was returned</label>
+      <input type="date" id="returndate"><br>
       <button>submit</button>
-    </form>
+    </form> <br>
+
+    <table> 
+      <thread>
+        <tr>
+          <th>Full Name</th>
+          <th>Book Title</th>
+          <th>Date of Checkout</th>
+          <th>Date of Return</th>
+          <th>Days Checked Out</th>
+          <th>Delete</th>
+        </tr>
+      </thread>
+      <tbody id="LibraryTable">
+      </tbody>
+    </table>
+
+
   </body>
 </html>

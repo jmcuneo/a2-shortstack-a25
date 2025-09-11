@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "CS4241 Assignment 2",
+  "version": "1.0",
+  "description": "a2-shortstack-a25",
+  "author": "Marie Hearst",
   "scripts": {
     "start": "node server.improved.js"
   },

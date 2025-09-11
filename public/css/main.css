@@ -1,4 +1,92 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
 body {
-  background:black;
-  color:white;
+  font-family: 'Montserrat', sans-serif;
+  background: gray;
+  color: black;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 40px;
+  font-weight: 600;
+  border-bottom: 2px solid crimson;
+  padding-bottom: 5px;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: crimson;
+  padding: 20px 25px;
+  border-radius: 10px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid black;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+
+form button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: crimson;
+  color: white;
+  border: 2px solid black;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease-in-out;
+}
+
+form button:hover {
+  background: red;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+table th,
+table td {
+  border: 1px solid black;
+  padding: 12px 15px;
+  text-align: center;
+}
+
+table th {
+  background: crimson;
+  color: white;
+  font-weight: 600;
 }

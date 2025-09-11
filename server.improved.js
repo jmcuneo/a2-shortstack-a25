@@ -8,19 +8,15 @@ const http = require( "http" ),
       dir  = "public/",
       port = 3000
 
-const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
-]
+let expenses = [];
 
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
-    handleGet( request, response )    
+    handleGet( request, response );    
   }else if( request.method === "POST" ){
-    handlePost( request, response ) 
+    handlePost( request, response ); 
   }
-})
+});
 
 const handleGet = function( request, response ) {
   const filename = dir + request.url.slice( 1 ) 
@@ -32,22 +28,41 @@ const handleGet = function( request, response ) {
   }
 }
 
-const handlePost = function( request, response ) {
-  let dataString = ""
+const handlePost = function(request, response) {
+  let dataString = "";
 
   request.on( "data", function( data ) {
-      dataString += data 
-  })
+      dataString += data; 
+  });
 
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    if (request.url === "/submit") {
+      const expense = JSON.parse( dataString );
 
-    // ... do something with the data here!!!
+      expense.dateAdded = new Date().toLocaleDateString("en-US");
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
-  })
-}
+      expenses.push( expense );
+      response.writeHead(200, "OK", {"Content-Type": "application/json" });
+      response.end(JSON.stringify(expenses));
+
+    } else if (request.url.startsWith("/delete/")) {
+      const parts = request.url.split("/");
+      const index = parseInt(parts[2]);
+      if (!isNaN(index)) {
+        expenses.splice(index, 1);
+      }
+      response.writeHead(200, "OK", {"Content-Type": "application/json" });
+      response.end(JSON.stringify(expenses));
+    } else if (request.url === "/reset") {
+      expenses = [];
+      response.writeHead(200, "OK", {"Content-Type": "application/json" });
+      response.end(JSON.stringify({message: "Expenses reset"}));
+    } else {
+      response.writeHead(404, "Not Found");
+      response.end("Not Found");
+    }
+  });
+};
 
 const sendFile = function( response, filename ) {
    const type = mime.getType( filename ) 

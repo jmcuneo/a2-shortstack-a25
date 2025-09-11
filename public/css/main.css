@@ -1,4 +1,51 @@
 body {
   background:black;
   color:white;
+  font-family: "Georgia", serif;
+  margin: 20px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.form-input {
+  font-size: 1.2em;
+  margin: 5px;
+}
+
+#expenseTable {
+  margin-top: 20px;
+  border-collapse: collapse;
+  width: 100%;
+  background: #a29cff;
+}
+
+#expenseTable th, #expenseTable td {
+  padding: 8px;
+  border: 1px solid #7ed0ff;
+}
+
+#expenseTable th {
+  background: #0984e3;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+form button {
+  font-size: 1.2em;
+  cursor: pointer;
 }

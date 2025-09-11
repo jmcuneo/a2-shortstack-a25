@@ -55,6 +55,9 @@ Design Achievement 1:
     * everytime the page refreshed, the table would disappear, but full table (with items added already) would reappear after an item was added.
 - comments:
     * User said she liked it! She found the color scheme and overall set up aesthetic and easy to follow
+    * would be nice to have an edit option
+
+
 # ************************************
 ****** Technical Achievements: ******
 # ************************************

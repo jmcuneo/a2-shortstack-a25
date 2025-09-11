@@ -1,5 +1,6 @@
 // FRONT-END (CLIENT) JAVASCRIPT HERE
 
+
 const submit = async function( event ) {
   // stop form submission from trying to load
   // a new .html page for displaying results...
@@ -43,6 +44,7 @@ const updateTable = function(data) {
     <td>${entry.expirationDate}</td>
     <td>${entry.daysUntilExpiration} day(s) </td>
     <td><button class="delete-btn" data-index="${index}">Delete</button></td>
+    <td><button class="edit-btn" data-index="${index}">Edit</button></td>
     `
 
     tableBody.appendChild(row)

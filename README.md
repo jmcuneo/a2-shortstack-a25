@@ -1,6 +1,6 @@
 Brandon Yeu Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js  
 ===
-Deployment Link:
+Deployment Link: https://guestlist-nnqa.onrender.com/
 
 ## Guestlist RSVP
 This project is a skeleton for a larger project that I want to work on, which allows people to RSVP with their names to events. There's a large opportunity to promote other people's events, which supports guests by giving them exlusive offers and supports companies/venues by giving them customers, similar to how stores will send people coupons in return for signing up for their marketing newseltters to encourage customers to come spend. This project uses fixed and flex styling techniques.

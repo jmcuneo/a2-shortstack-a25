@@ -5,14 +5,55 @@
     <meta charset="utf-8">
     <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+   
+
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+      <h1>Wrestler Tracker</h1>
+    
+  <form id="wrestlerForm">
+
+    <label for="Name">Name:</label>
+    <input type="text" id="Name" name="Name" placeholder="Wrestler Name" required>
+
+    <label for="Weight">Weight Class:</label>
+    <select id="Weight" name="Weight" required>
+      <option value="" disabled selected>Select Weight</option>
+      <option value="125">125</option>
+      <option value="133">133</option>
+      <option value="141">141</option>
+      <option value="149">149</option>
+      <option value="157">157</option>
+      <option value="165">165</option>
+      <option value="174">174</option>
+      <option value="184">184</option>
+      <option value="197">197</option>
+      <option value="285">285</option>
+    </select>
+
+    <label for="Class">Class:</label>
+    <select id="Class" name="Class" required>
+      <option value="" disabled selected>Select Class</option>
+      <option value="Freshman">Freshman</option>
+      <option value="Sophomore">Sophomore</option>
+      <option value="Junior">Junior</option>
+      <option value="Senior">Senior</option>
+    </select>
+
+    <label for="Wins">Wins:</label>
+    <input type="number" id="Wins" name="Wins" placeholder="Wins" min="0" required>
+
+    <label for="Losses">Losses:</label>
+    <input type="number" id="Losses" name="Losses" placeholder="Losses" min="0" required>
+
+    <button id= "submitBtn" button type="Submit">Submit</button>
+  </form>
+  <h2>Current Wrestlers</h2>
+<table id="resultsTable">
+ <tr>
+    <td colspan="5">No wrestlers added yet.</td>
+  </tr>
+</table>
+
   </body>
 </html>

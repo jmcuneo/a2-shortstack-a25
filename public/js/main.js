@@ -1,27 +1,47 @@
-// FRONT-END (CLIENT) JAVASCRIPT HERE
+async function fetchAndRender() {
+  const res = await fetch("/data");
+  const data = await res.json();
+  const tbody = document.querySelector("#dataTable tbody");
+  tbody.innerHTML = "";
 
-const submit = async function( event ) {
-  // stop form submission from trying to load
-  // a new .html page for displaying results...
-  // this was the original browser behavior and still
-  // remains to this day
-  event.preventDefault()
-  
-  const input = document.querySelector( "#yourname" ),
-        json = { yourname: input.value },
-        body = JSON.stringify( json )
+  data.forEach((item, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${item.model}</td>
+      <td>${item.year}</td>
+      <td>${item.mpg}</td>
+      <td>${item.age}</td>
+      <td><button class="delete-btn" data-index="${i}">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
 
-  const response = await fetch( "/submit", {
-    method:"POST",
-    body 
-  })
-
-  const text = await response.text()
-
-  console.log( "text:", text )
+  document.querySelectorAll(".delete-btn").forEach(btn =>
+      btn.addEventListener("click", async () => {
+        const idx = btn.dataset.index;
+        await fetch("/delete", {
+          method: "POST",
+          body: JSON.stringify({ index: parseInt(idx) })
+        });
+        fetchAndRender();
+      })
+  );
 }
 
 window.onload = function() {
-   const button = document.querySelector("button");
-  button.onclick = submit;
-}
+  fetchAndRender();
+  document.getElementById("addForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const model = document.getElementById("model").value;
+    const year  = document.getElementById("year").value;
+    const mpg   = document.getElementById("mpg").value;
+
+    await fetch("/add", {
+      method: "POST",
+      body: JSON.stringify({ model, year, mpg })
+    });
+
+    e.target.reset();
+    fetchAndRender();
+  });
+};

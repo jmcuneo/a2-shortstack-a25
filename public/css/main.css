@@ -1,4 +1,191 @@
 body {
-  background:black;
-  color:white;
+  background-image: url('../images/guestlist-background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+  height: 100vh;
+  color: #F9E0D9;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, label, input, button, select, textarea, table {
+  font-family: "Raleway", sans-serif;
+}
+
+.formCard {
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #5D495499;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.formCard form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formCard input {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  background-color: #754F5B;
+  color: #F9E0D9;
+}
+
+.formCard button {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  background-color: #7D6167;
+  color: #F9E0D9;
+  cursor: pointer;
+}
+.formCard button:hover {
+  background-color: #E6DBD0;
+  color: #7D6167;
+}
+
+.formCard label {
+  font-weight: bold;
+  text-align: left;
+}
+
+.formCard fieldset {
+  border: none;
+  padding: 0;
+}
+
+.formCard fieldset legend {
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.formCard fieldset label {
+  display: block;
+  margin: 4px 0;
+}
+
+.navbar {
+  background-color: #7D6167;
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar li {
+  display: inline;
+}
+
+.navbar a {
+  color: #F9E0D9;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #E6DBD0;
+}
+
+body {
+  padding-top: 60px;
+}
+
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #7D6167;
+  color: #E6DBD0;
+}
+
+.resultsTable th,
+.resultsTable td {
+  border: 1px solid #E6DBD0;
+  padding: 8px;
+  text-align: left;
+}
+
+.resultsTable th {
+  background-color: #5C4950;
+}
+
+.resultsTable tr:nth-child(even) {
+  background-color: #6B4F56;
+}
+
+.resultsTable tr:hover {
+  background-color: #5C4950;
+}
+
+.tableButton {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.editButton {
+  background-color: #7D6167;
+  color: white;
+}
+
+.editButton:hover {
+  background-color: #E6DBD0;
+  color: #7D6167;
+}
+
+.deleteButton {
+  background-color: #E6DBD0;
+  color: #7D6167;
+}
+
+.deleteButton:hover {
+  background-color: #7D6167;
+  color: white;
+}
+
+/* #successCard {
+  background-color: #7D6167;
+  color: #E6DBD0;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  min-width: 300px;
+}
+
+#successCard button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: none;
+  background-color: #E6DBD0;
+  color: #7D6167;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#successCard button:hover {
+  background-color: #7D6167;
+  color: #E6DBD0;
+} */
+
+h1 {
+  text-align: center;
 }

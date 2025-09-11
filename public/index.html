@@ -1,26 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <title>CS4241 Assignment 2</title>
-    <meta charset="utf-8">
-    <script src="js/main.js"></script>
-    <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
-  </head>
-  <body>
+
+<head>
+  <title>CS4241 Assignment 2</title>
+  <meta charset="utf-8">
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- get rid of favicon error -->
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="results.html">Results</a></li>
+    </ul>
+  </nav>
+  <!-- <div id="successCard" class="formCard" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:2000; text-align:center;">
+    <p id="successMessage"></p>
+    <button id="successOkButton">Ok!</button>
+  </div> -->
+  <div class="formCard">
     <h1>Guestlist RSVP</h1>
     <form>
       <label for="yourname">Name: </label>
       <input type="text" id="yourname" placeholder="your name here">
-      <label for="numGuests">Number of Guests: </label>
-      <input type="number" id="numGuests">
+      <fieldset>
+        <legend>Select an Event:</legend>
+        <label>
+          <input type="radio" name="event" value="Concert"> Concert
+        </label>
+        <label>
+          <input type="radio" name="event" value="Festival"> Festival
+        </label>
+        <label>
+          <input type="radio" name="event" value="Afterparty"> Afterparty
+        </label>
+      </fieldset>
+      <label for="numAdditional">Number of Additional Guests: </label>
+      <input type="number" id="numAdditional">
       <label for="phoneNumber">Phone Number: </label>
       <input type="tel" id="phoneNumber">
       <label for="emailAddress">Email Address: </label>
       <input type="email" id="emailAddress">
       <button>Submit</button>
     </form>
-  </body>
+  </div>
+</body>
+
 </html>

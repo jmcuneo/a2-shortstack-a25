@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>RSVP Results</title>
+    <meta charset="utf-8">
+      
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    
+
+</head>
+
+<body>
+    <div id="editCard" class="formCard" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:2000;">
+        <h2>Edit RSVP</h2>
+        <form id="editForm">
+          <label>Name: <input type="text" id="editName"></label>
+          <fieldset>
+            <legend>Event:</legend>
+            <label><input type="radio" name="editEvent" value="Concert"> Concert</label>
+            <label><input type="radio" name="editEvent" value="Festival"> Festival</label>
+            <label><input type="radio" name="editEvent" value="Afterparty"> Afterparty</label>
+          </fieldset>
+          <label>Number of Additional Guests: <input type="number" id="editAdditional"></label>
+          <label>Phone Number: <input type="tel" id="editPhone"></label>
+          <label>Email Address: <input type="email" id="editEmail"></label>
+          <div style="margin-top:10px;">
+            <button type="button" id="cancelEdit">Cancel</button>
+            <button type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="results.html">Results</a></li>
+        </ul>
+    </nav>
+    <h1>Guestlist Results</h1>
+    <table id="resultsTable" class="resultsTable" border="1">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Event</th>
+            <th>Additional Guests</th>
+            <th>Total Guests</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <script>
+        async function loadResults() {
+          const response = await fetch("/results")
+          const data = await response.json()
+      
+          const table = document.querySelector("#resultsTable tbody")
+          table.innerHTML = ""
+      
+          data.forEach((row, index) => {
+            const tr = document.createElement("tr")
+            tr.innerHTML = `
+              <td>${row.yourname}</td>
+              <td>${row.event}</td>
+              <td>${row.numAdditional}</td>
+              <td>${row.totalGuests}</td>
+              <td>${row.phoneNumber}</td>
+              <td>${row.emailAddress}</td>
+              <td>
+                <button class="tableButton editButton" onclick="editRow(${index})">Edit</button>
+                <button class="tableButton deleteButton" onclick="deleteRow(${index})">Delete</button>
+              </td>
+            `
+            table.appendChild(tr)
+          })
+        }
+      
+        function editRow(index) {
+          window.editIndex = index
+          fetch("/results").then(res => res.json()).then(data => {
+            const row = data[index]
+      
+            document.getElementById("editName").value = row.yourname
+            document.getElementById("editAdditional").value = row.numAdditional
+            document.getElementById("editPhone").value = row.phoneNumber
+            document.getElementById("editEmail").value = row.emailAddress
+      
+            document.querySelectorAll("input[name='editEvent']").forEach(r => {
+              r.checked = (r.value === row.event)
+            })
+      
+            document.getElementById("editCard").style.display = "block"
+          })
+        }
+      
+        document.getElementById("cancelEdit").onclick = () => {
+          document.getElementById("editCard").style.display = "none"
+        }
+      
+        document.getElementById("editForm").onsubmit = async (e) => {
+          e.preventDefault()
+      
+          const updated = {
+            yourname: document.getElementById("editName").value,
+            event: document.querySelector("input[name='editEvent']:checked")?.value || "",
+            numAdditional: parseInt(document.getElementById("editAdditional").value) || 0,
+            phoneNumber: document.getElementById("editPhone").value,
+            emailAddress: document.getElementById("editEmail").value
+          }
+      
+          await fetch("/edit", {
+            method: "POST",
+            body: JSON.stringify({ index: window.editIndex, updated })
+          })
+      
+          document.getElementById("editCard").style.display = "none"
+          loadResults()
+        }
+      
+        async function deleteRow(index) {
+          await fetch("/delete", {
+            method: "POST",
+            body: JSON.stringify({ index })
+          })
+          loadResults()
+        }
+      
+        window.onload = loadResults
+      </script>
+</body>
+
+</html>

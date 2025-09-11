@@ -1,138 +1,78 @@
-Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js  
+Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js
 ===
 
-Due: Monday, September 8, 2025, by 11:59 PM.
+### Web Application Title: Workout Log
 
-This assignment aims to introduce you to creating a prototype two-tiered web application. 
-Your application will include the use of HTML, CSS, JavaScript, and Node.js functionality, with active communication between the client and the server over the life of a user session.
+Rohan Gladson Render Website: https://a2-rohangladson.onrender.com/
 
-Baseline Requirements
+### Introduction:
+
+For my Web Application development I had decided to go about it by creating a single-page Workout Log, with it's purpose being to have it to where a user can track their fitness activities in simple, yet interactive manner. The way the user can go about using my web page is by first entering details of what their workout was in the exercise type section, in which afterwards the user would then be able to input the duration, and intensity into a form. The way that I have application set up is by having it communicate with Node.js, in which it stores and processes the data. Components that are also included this data is also built in calculator that calculates a derived field (for example, calories burned) before sending the updated dataset back to the client. When it web application interface, it's designed to be able handle updates automatically, so be able to quickly reflect all of the user's logged in workouts. The last component with the application is having the user be able edit their log as they choose. What I mean by this is that if the user inputs a log that prefer not to be there, then they have the choice of deleting that log. Along with that, if the user inputted a log, and inputted either incorrect information or mistyped, then there is also an edit feature to allow for any changes. Ultimately, the Web application is designed as a simple tool for user's to track their workouts/exercises.
+
+### Technical Achievement(s):
+
+### Part 1: Single-Page App Description
+
+Rather then redescribing the process again, as we had already covered in the introduction, I think it would be best to tackle each of the files that I worked to be able to get the Web Application that I have now:
+
+- index.html: When looking into the process of creating the index.html, I went about the process improving the on the templates functionality and also its usability. Specifically, when looking from the top down, I had defined each of the semantic sections of the Web Application with header, main content, and footer, while still trying to make sure that the page was both accessible and readable. Now, when transitioning to the main section, I designed this portion of the program with the idea the Web Application would allow users to input workout details such as exercise name, sets, reps, and weight. Along with that, another point of implementation was also having it to where each input includes built-in HTML5 validation through attributes like required, min, pattern, and placeholder. The purpose of this was more so to ensure that user entries are properly formatted before submission. One of the last couple of components that I would implement would be the hidden "Cancel Edit" button, which becomes visible when a workout entry is being updated. The last implementation that I would implement would be the inclusion of the table, which was designed to dynamically displays all workouts, including a derived "Volume" field calculated on the server. 
+
+- main.css: The process that I had gone through modifying main.css, was to create user interface that was clear and understandable to read. While the description for this section comes off as a design based section, there exist components that were used to so as to have the proper visual look of the Web Application. One of these components comes from my usage of Flexbox, which I had used to align and center the overall layout, with a media query that adapts the design. Essentially for smaller screens, form and results stack vertically, while on larger screens they display side-by-side for improved usability. When transitioning towards other additional adjustments, one of the other areas I prioritized was removing number input spinners and adding `:focus-visible` outlines. My reasoning for this implementation came from wanting to improve accessibility for keyboard users. Overall, while this section more so fits with the design section of assignment, when looking at the technical components of the CSS, its design is to ensure the application is usable and accessible to nearly any user.
+
+- main.js: There are many components to discuss in this section, so to be clear, I had designed main.js script to wire the SPA behavior. What I mean by this is that if you start of on 'DOMContentLoaded', its purpose it is to cache key DOM nodes (form, table body, buttons). After which, it then tracks edit state with 'editingIndex' plus a 'currentRows' cache. What follows this is my implementation of a reusable 'renderTable(rows)' function, which I designed to able to regenerate '<tbody>' from server data, which was designed to also include an "N/A" volume for activity-style rows (sets/reps/weight all zero). From this, I had then set up a small 'jsonFetch(url, data)' helper, with it's purpose being to standardizes POSTing JSON and parsing JSON responses. 
+
+From this, when looking into the first load, the client then fetches '/read' (GET), in which it then renders the current dataset. The intention that I had behind this was for the inputs to be validated, with client-side: exercise must include letters; numbers must be non-negative; allowed patterns are either all zeros (activity-based exercises) or sets > 0, reps > 0, weight >= 0 (strength).
+
+The next component that I considered was was implementing and edit feature, which was designed to fill inputs, while also being able to swap the submit label to "Save Changes,"shows the Cancel button, and focuses the first field; 'exitEditMode()' which I had designed to reset UI state. The last couple of components that I had implemented would be the form submit branches: '/add' which was set up for new entries, '/update' which I had set as an index for edits. I point to note about these two is that I had set up to both return the full dataset, which re-renders immediately. The last couple components in my my implemenation in main.js was the having event delegation on '<tbody>', which I had to handle row-level "Edit" and "Delete" actions. To make sure that if there were any issues that came with user input, I also made sure to have to errors appear on the surface through an 'alert' and 'console.error'.
+
+- server.improved.js: After now going through index.html, main.css, and main.js, I would finally get to server.improved.js. For my application, the way I went about modifying this files was to make that it could handle all backend logic using Node’s built-in 'http' and 'fs' modules, along with 'mime' for content types. The way I approached this was by having the program serve two purposes, one being to host static files from the 'public/' directory and the other component being to manage workout data through JSON endpoints. 
+
+Now when going about structuring this, I first had it where the server maintains an in-memory array of workout objects, each with: 'exercise', 'sets', 'reps', 'weight', and a derived 'volume'. From that I would then up a 'validateAndCompute()' function, which it's purpose was to check to see that the input fields were valid, while also computing the volume. Essentially by doing so, I would then be able to ensure that there was consistency across routes.
+
+Another component that I implemented would be the usage of '/add`', as its purpose was to have new workouts be validated, processed, and then be appended to the array. When looking into my usage of '/update', it's purpose was to have it to where when an index is provided,  the corresponding entry would then be replaced with a validated row. One of the last components that I would implement would be my usage of '/delete' was to make sure that the server would then remove the specified index. Lastly, I would use '/read; so as to be able to GET endpoint to always return the full dataset in JSON, which would in turn allow the client to stay synchronized. 
+
+### Part 2: Enabling User Modification 
+
+With one of the components that we had tackle for our Web Application being for users to modify existing entries, the way I went implementing this feature was by having lightweight UI hooks, as well as a new server route, given that I already had established a single-page design. To make sure that the functionality would be there, I had adjust what I had done in the following files: index.html, main.js, server.improved.js.
+
+- index.html: Given what I already established before the implementation, I had kept one form and would introduce small change in the html so as to allow for editing. This would come from adjusting the primary submit button to get an id (submit-btn) so its label can toggle between Add Workout and Save Changes. Along with this I also had to implement a Cancel Edit button (id="cancel-edit", initially hidden) so users can abandon an edit without reloading the page. From this what would come is that in the results table, each row would now be able to render both Edit and Delete buttons.
+
+- main.js (client-side): The change that I would make here would be a little be larger in scale, when comparing it to index.html, as here I would implement an 'editingIndex' variable, whose purpose was to track whether the program was adding a new row (null) or updating an existing one (0-based index). From this, when a user clicks 'Edit', I would look through the row’s current values (from the cached currentRows), prefill the form, switch the submit button text to Save Changes, and reveal the cancel button. Then when it came to the form submit, I run the same validation as before, then branch:
+
+  - Add mode: POST /add with { exercise, sets, reps, weight }
+  - Edit mode: POST /update with { index, exercise, sets, reps, weight }. When looking at both cases, the server would return the full updated dataset, in which I would then have it where it would re-render the table and call 'exitEditMode()' to reset the form.
+
+- server.improved.js (server-side): Similar to the main.js, this area would be little bit more extensive then the index.html, as when it came to its implementation, I would have to create a a shared validator/deriver function so to make sure that '/add' and '/update' would stay consistent. To start off '/update' was used to validate index, in which it would then recompute the derived volume (0 for "activity" rows; sets, reps, and weight for strength), which would then replace that row, and returns the updated array. 
+
+### Technical Challenges Faced:
+
+- Supporting Activities Without Traditional Metrics: One of the challenges that I faced was a realization throughout my Web Application Development, which was that what users inputted exercises that could not be traditionally measured. As in there physical activity could have been playing basketball, which is not something that you can measure through reps, sets, and weights. This was primary challenge, as it would lead me having to rework major sections that were already set for the time being, as my program was initially designed to handle reject zero values, which prevented logging these activities. The way Went about figuring out this problem was by introduce an alternative validation pattern, which was to have either all fields could be zero for non-strength activities, or they had to follow positive values for strength training. 
+
+- Implementing Data Modification: Another challenge that came within this area of the assignment was implementing a modification component to Web Application, which would allow users to edit existing data. The main reason why this presented a challenge for was because of how this implementation would contradict with original set up that I had for both client and server logic. If were to start from then the process of adding and deleting rows would have been fine, given its straightforward nature. However given that basically keep the same baseline that established, and then having work around that to implement user modification presented its issues. So, the way I went about solving this matter, was by first having it where on the client side, I would have it to where it would introduce an "edit mode" state to distinguish between adding and updating workouts. Whereas on the server side, I would go about by implementing validation and replacement logic had to mirror the add operation.
+
 ---
 
-There is a large range of application areas and possibilities that meet these baseline requirements. 
-Try to make your application do something useful! A todo list, storing / retrieving high scores for a very simple game... have a little fun with it.
+### Design Achievement(s): 
 
-Your application is required to implement the following functionalities (4 pts each, total 20 pts):
+In regards to the design section, to test my final version of the Web Application I would put it to the test by having two users use it free of use. The only task that I assigned once they opened the page, was to create a weeklong workout log, so as by the end of it, they would have 7 entries. Any more of description would have it where I would need to explain the full functionality of the page. 
 
-- a `Server` which not only serves files, but also maintains a tabular dataset with 3 or more fields related to your application
-- a `Results` functionality which shows the entire dataset residing in the server's memory
-- a `Form/Entry` functionality which allows a user to add or delete data items residing in the server's memory
-- a `Server Logic` which, upon receiving new or modified "incoming" data, includes and uses a function that adds at least one additional derived field to this incoming data before integrating it with the existing dataset
-- the `Derived field` for a new row of data must be computed based on fields already existing in the row. 
-For example, a `todo` dataset with `task`, `priority`, and `creation_date` may generate a new field `deadline` by looking at `creation_date` and `priority`
+Users Conducted Evaluations: Garg and Jagadeesh  
 
-Your application is required to demonstrate the use of the following concepts:
+Garg Feedback: 
+- The design is simple and good. 
+- There are very few bugs. 
+- The only one is that when you enter nothing and press add workout the fake workout is added to the list. 
+- The list does not persist when you reload the page. 
+- Everything is straightforward, including adding, editing, and deleting. 
+- There was nothing that made it so that I couldn't understand what the task was."
 
-HTML (4 pts each, total 16 pts):
-- One or more [HTML Forms](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms), with any combination of form tags appropriate for the user input portion of the application
-- A results page displaying all data currently available on the server. You will most likely use a `<table>` tag for this, but `<ul>` or `<ol>` could also work and might be simpler to work with. Alternatively, you can create a single-page app (see Technical Acheivements) but this is not a requirement.
-- All pages should [validate](https://validator.w3.org)
-- If your app contains multple pages, they should all be accessible from the homepage (index.html)
+Jagadeesh feedback: 
+- The UI is simple and intuitive (especially the placeholder values) and the input validation worked well. 
+- Liked the color scheme, and thought it fit the overall application. 
+- Suggestion is to add some spacing between the edit and delete buttons for the workout. 
 
-CSS (4 pts each, total 16 pts):
-- CSS styling of the primary visual elements in the application
-- Various CSS Selector functionality must be demonstrated:
-    - Element selectors
-    - ID selectors
-    - Class selectors
-- CSS positioning and styling of the primary visual elements in the application:
-    - Use of either a CSS grid or flexbox for layout
-    - Rules defining fonts for all text used; no default fonts! Be sure to use a web safe font or a font from a web service like [Google Fonts](http://fonts.google.com/)
-- CSS defined in a maintainable, readable form, in external stylesheets 
+While the feedback from both users were all mostly positive, some issues that were noted with my Web Application which would be noted by Garg, was that the form allowed adding an empty workout when nothing was entered, and also pointed out that data does not persist on reload. When looking into Jagadeesh's feedback, he would have slight criticism towards the pages layout, as he mentioned that the edit and delete buttons were too close together and could use better spacing.
 
-JavaScript (4 pts):
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server; a sample is provided in this repository.
+There was no major components from the user's feedback that surprised me much, but there were slights surprises here and there, as Garg would mention that despite the empty input bug, the rest of the workflow felt smooth and intuitive. However, Jagadeesh comments were partially the opposite, as his feedback on the placeholder text and color scheme was heavily positive, which was a component I had not considered, since I didn't think to heavily about those small design choices as major strengths.
 
-Node.js (4 pts):
-- An HTTP Server that delivers all necessary files and data for the application, and also creates the required `Derived Fields` in your data. 
-A starting point is provided in this repository.
-
-Deliverables
----
-
-1. (5 pts) Fork the starting project code repo. The starter code in the repo may be used or discarded as needed.
-2. (60 pts, detailed above) Implement your project with the above requirements.
-3. Test your project to make sure that when someone goes to your main page, it displays correctly.
-4. (5 pts) Deploy your project to Render (or your hosting service of choice), and fill in the appropriate fields in your package.json file.
-5. (5 pts) Ensure that your project at least starts with the proper naming scheme `a2-FirstnameLastname` so we can find it.
-6. (5 pts) Modify the README to the specifications below, and delete all of the instructions originally found in this README.
-7. (5 pts) Create and submit a Pull Request to the original repo. Be sure to include your name in the pull request.
-
-Acheivements
----
-
-Below are suggested technical and design achievements. You can use these to help customize the assignment to your personal interests. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README and why it was challenging. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM. Remember, the highest grade you can get on any individual assignment is a 100%.
-
-*Technical*
-- (5 points) Create a single-page app that both provides a form for users to submit data and always shows the current state of the server-side data. To put it another way, when the user submits data, the server should respond sending back the updated data (including the derived field calculated on the server) and the client should then update its data display.
-
-- (5 points) In addition to a form enabling adding and deleting data on the server, also add the ability to modify existing data.
-
-*Design/UX*
-- (5 points per person, with a max of 10 points) Test your user interface with others. Define a specific task for them to complete (ideally something short that takes <10 minutes), and then use the [think-aloud protocol](https://en.wikipedia.org/wiki/Think_aloud_protocol) to obtain feedback on your design (talk-aloud is also fine). Important considerations when designing your study:
-
-1. Make sure you start the study by clearly stating the task that you expect your user to accomplish.
-2. You shouldn't provide any verbal instructions on how to use your interface / accomplish the task you give them. Make sure that your interface is clear enough that users can figure it out without any instruction, or provide text instructions from within the interface itself. 
-3. If users get stuck to the point where they give up, you can then provde instruction so that the study can continue, but make sure to discuss this in your README. You won't lose any points for this... all feedback is good feedback!
-
-You'll need to use sometype of collaborative software that will enable you both to see the test subject's screen and listen to their voice as they describe their thoughts, or conduct the studies in person. After completing each study, briefly (one to two sentences for each question) address the following in your README:
-
-1. Provide the last name of each student you conduct the evaluation with.
-2. What problems did the user have with your design?
-3. What comments did they make that surprised you?
-4. What would you change about the interface based on their feedback?
-
-*You do not need to actually make changes based on their feedback*. This acheivement is designed to help gain experience testing user interfaces. If you run two user studies, you should answer two sets of questions. 
-
-Important Notes
----
-* For this and future assignments, you should choose **Web Service** instead of "Static Page" when uploading to Render. On the New Project page, you should leave all fields as their default values except under **Instance Type**, where you should select the free tier.
-* You are **strongly encouraged** to create a [.gitignore file](https://git-scm.com/docs/gitignore) that will keep your node_modules folder and any other stray files (such as package-lock.json) out of your online repo. 
-
-
-FAQ
----
-**Q: I'm getting a 404 error on render. Why?**
-
-A: Make sure that you've uploaded your project as a Web Service, not a Static Page. Also verify that any stray files (such as package-lock.json) are not in your online repository.
-
-**Q: What fields should I fill out in the package.json file?**
-
-A: Give the name field your project name and the version field 1.0.0. You can leave the others blank.
-
-**Q: On Windows, I'm getting an Execution Policy exception when starting npm.**
-
-A: You may need to make a policy change on your machine. Check out the following links for more information on how to fix it.
-
-* [npm Not Working (Reddit)](https://www.reddit.com/r/node/comments/1h6wer2/npm_not_working_on_windows_after_install_and/)
-* [Set-Execution Policy](https://www.pdq.com/powershell/set-executionpolicy/)
-* [Successfully Changing Execution Policy (StackOverflow)](https://stackoverflow.com/questions/27753917/how-do-you-successfully-change-execution-policy-and-enable-execution-of-powershe)
-
-**Q: Can I use frameworks for this assignment?**
-
-A: No. We'll discuss them later this term, but for right now, we want to see that you can implement these features yourself instead of outsourcing them to an existing framework or library.
-
-**Q: After I delete some data server-side, the data persists on the client side until I refresh the page.**
-
-A: Make sure the client-side copy of the data also reflects the deletion. The server-side and client-side copies of the data should remain in sync at all times.
-
-**Q: Do I have to implement the specific achievements above?**
-
-A: No. As discussed in the instructions, you are free to implement your own. If you're not sure if they'll qualify, check with the instructor.
-
-**Q: If I do a single page for the technical achievement, will I still get credit for the last two criteria in the base requirements?**
-
-Yes.
-
-
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
-
-## Your Web Application Title
-Include a very brief summary of your project here. Be sure to include the CSS positioning technique you used, and any required instructions to use your application.
-
-## Technical Achievements
-- **Tech Achievement 1**: Using a combination of...
-
-### Design/Evaluation Achievements
-- **Design Achievement 1**: 
+Based on the feedback given to me by the two users, if were to make changes to my Web Application, I would start off with Garg's feedback, and implement stricter client-side validation to fully block empty submissions, while also considering adding persistence. From Jagadeesh's feedback, I would prioritize working on my page layout skills, and primarily focus on increasing the spacing between the edit and delete buttons to improve usability, but more importantly prevent accidental clicks.

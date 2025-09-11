@@ -136,3 +136,13 @@ Include a very brief summary of your project here. Be sure to include the CSS po
 
 ### Design/Evaluation Achievements
 - **Design Achievement 1**: 
+********************************************************************************************************
+Resources I used:
+- creating an HTML Form:
+    https://www.w3schools.com/html/tryit.asp?filename=tryhtml_form_submit
+
+- used this to find how to round to nearest integer:
+    https://www.w3schools.com/jsref/jsref_ceil.asp 
+
+- https://www.w3schools.com/jsref/jsref_trim_string.asp 
+

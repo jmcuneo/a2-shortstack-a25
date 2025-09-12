@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <title>CS4241 Assignment 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fascinate&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Limelight&display=swap" rel="stylesheet">
+    <title>Movie Rater</title>
     <meta charset="utf-8">
     <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
@@ -10,9 +13,46 @@
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+    <div class="container">
+      <div class="header">
+          <h2>Movie Reviewer</h2>
+          <p id="para1">This is a website where you can keep track of movies and your rating and reviews of them.</p>
+      </div>
+      <div class="left"></div>
+      <div class="middle" id="middle">
+          <h2 id="bodyTitle">Add or Edit Entry</h2>
+          <p style = "font-size: 15px;">To edit your rating or review of an existing entry, make sure to use the 
+            same movie title and release year, then hit submit. To delete an entry, make sure to use the same movie
+            title and release year, then hit delete.</p>
+          <form id="myForm">
+            <label for="movieName">Movie Title:</label><br>
+            <input type="text" id="movieName" required><br>
+            
+            <label for="releaseYear">Release Year:</label><br>
+            <input type="number" id="releaseYear" min="1800" max="2025" required><br>
+
+            <label for="starRating">Number of Stars (0 - 10):</label><br>
+            <input type="number" id="starRating" min="0" max="10" required><br>
+
+            <label for="review">Movie Review:</label><br>
+            <textarea id="review"></textarea><br><br>
+
+            <input type="submit" id="submitEntry" value="submit">
+            <input type="submit" id="deleteButton" value="delete">
+          </form>
+          <br><br>
+          <table id="displayData">
+            <tr id="myRow">
+              <td>Movie Name</td>
+              <td>Release Date</td>
+              <td>Rating</td>
+              <td>Review</td>
+              <td>Ranking</td>
+            </tr>
+          </table>
+      </div>
+      <div class="right"></div>
+      <div class="footer">creator: tiffany semexant</div>
+    </div>
   </body>
 </html>

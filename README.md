@@ -1,6 +1,8 @@
 Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js  
 Marie Hearst
 ===
+https://a2-mariehearst-a25.onrender.com/
+The render project doesnt accurately show the data but I am unable to fix it now. I used the node server and localhost to rest
 
 ## Library Book Return
 My project is a library book return system where a librarian can input the name of who took the book out, the name of the book, the day it was checked out, and the day it was returned. They can remove and input new data and the table will update to match it. I accomplished this by checking how data was sent and recieved and making a new asynchronous function called updateTable that will make sure the table always matches the appdata in the server. To delete from the table, I made a new post handler for delete and made a function that removes the indexed data from appdata when the user presses its associated button. 

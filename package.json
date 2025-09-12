@@ -1,8 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "movie-reviewer",
+  "version": "0.1.0",
+  "description": "A website to keep track of the user's movie reviews.",
+  "author": "Tiffany Semexant",
   "scripts": {
     "start": "node server.improved.js"
   },

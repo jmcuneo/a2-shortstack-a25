@@ -8,11 +8,7 @@ const http = require( "http" ),
       dir  = "public/",
       port = 3000
 
-const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
-]
+const appdata = []
 
 const server = http.createServer( function( request,response ) {
   if( request.method === "GET" ) {
@@ -35,17 +31,66 @@ const handleGet = function( request, response ) {
 const handlePost = function( request, response ) {
   let dataString = ""
 
+  let url = request.url.slice( 1 );
+
   request.on( "data", function( data ) {
       dataString += data 
   })
-
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
-
+    let parsedString = JSON.parse( dataString )
+    if (url == "submit"){
+      let currentRank = 1;
+      //go through appdata, check to see if the new entry already exists, and at the same time, update rankings
+      appdata.forEach(entry =>{
+        if ((entry.movieName == parsedString.movieName) && (entry.releaseYear == parsedString.releaseYear)){
+            let index = appdata.indexOf(entry)
+            appdata.splice(index, 1)
+        }
+      })
+      appdata.forEach(entry =>{
+        //already exists? update the existing entry with the new rating and review
+        //rank the new entry based on its stars
+        if (+parsedString.numStars >= +entry.numStars){
+            entry.ranking++;
+        }
+        else{
+            currentRank++;
+        }
+      })
+      parsedString.ranking = currentRank;
+      appdata.push(parsedString);
+    }
+    else if (url == "delete"){
+      appdata.forEach(entry =>{
+        //if we found match, remove it from appdata
+        if ((entry.movieName == parsedString.movieName) && (entry.releaseYear == parsedString.releaseYear)){
+            let index = appdata.indexOf(entry)
+            appdata.splice(index, 1)
+        }
+        entry.ranking = 1;
+      })
+      //update the rankings
+      let currentRank = 1;
+      for (let i = 1; i < appdata.length; i++){
+        for (let j = 0;  j < appdata.length; j++){
+          //we only want to compare against the other entries
+          if ((appdata[i].movieName != appdata[j].movieName) && (appdata[i].releaseYear != appdata[j].releaseYear)){
+              if (+appdata[i].numStars >= +appdata[j].numStars){
+                appdata[j].ranking++;
+              }
+              else {
+                currentRank++;
+              }
+          }
+        }
+        appdata[i].ranking = currentRank;
+        currentRank = 1;
+      }
+    }
     // ... do something with the data here!!!
-
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+    
+    response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+    response.end(JSON.stringify(appdata))
   })
 }
 

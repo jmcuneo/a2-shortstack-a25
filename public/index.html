@@ -1,18 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>CS4241 Assignment 2</title>
-    <meta charset="utf-8">
-    <script src="js/main.js"></script>
-    <link rel="stylesheet" href="css/main.css">
-    
-    <!-- get rid of favicon error -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <title>Car Tracker App</title>
+    <meta charset="utf-8" />
+    <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
+    <h1>Car Tracker 🚗</h1>
+
+    <form id="carForm">
+      <input type="text" id="model" placeholder="Model" required />
+      <input type="number" id="year" placeholder="Year" required />
+      <input type="number" id="mpg" placeholder="MPG" required />
+      <button type="submit">Add Car</button>
     </form>
+
+    <h2>Car List</h2>
+    <table id="carTable">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Year</th>
+          <th>MPG</th>
+          <th>Age</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </body>
 </html>
+

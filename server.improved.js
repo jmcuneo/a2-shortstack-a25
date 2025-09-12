@@ -9,9 +9,9 @@ const http = require( "http" ),
       port = 3000
 
 const appdata = [
-  { "model": "toyota", "year": 1999, "mpg": 23 },
-  { "model": "honda", "year": 2004, "mpg": 30 },
-  { "model": "ford", "year": 1987, "mpg": 14} 
+  { "model": "toyota", "year": 1999, "mpg": 23, age: new Date().getFullYear() - 1999 },
+  { "model": "honda", "year": 2004, "mpg": 30, age: new Date().getFullYear() - 2004 },
+  { "model": "ford", "year": 1987, "mpg": 14, age: new Date().getFullYear() - 1987 } 
 ]
 
 const server = http.createServer( function( request,response ) {
@@ -22,15 +22,18 @@ const server = http.createServer( function( request,response ) {
   }
 })
 
-const handleGet = function( request, response ) {
-  const filename = dir + request.url.slice( 1 ) 
+const handleGet = function( request, response ) { 
 
   if( request.url === "/" ) {
     sendFile( response, "public/index.html" )
-  }else{
-    sendFile( response, filename )
+  } else if (request.url === "/data") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(appdata));
+  } else {
+    const filename = dir + request.url.slice(1);
+    sendFile(response, filename);
   }
-}
+  };
 
 const handlePost = function( request, response ) {
   let dataString = ""
@@ -40,12 +43,18 @@ const handlePost = function( request, response ) {
   })
 
   request.on( "end", function() {
-    console.log( JSON.parse( dataString ) )
+    const received = JSON.parse(dataString) 
 
-    // ... do something with the data here!!!
+    if (request.url === "/add") {
+      received.age = new Date().getFullYear() - received.year
+      appdata.push(received)
+    } else if (request.url === "/delete") {
+      appdata = appdata.filter((_, idx) => idx !== received.index);
+    }
 
-    response.writeHead( 200, "OK", {"Content-Type": "text/plain" })
-    response.end("test")
+
+    response.writeHead( 200, "OK", {"Content-Type": "application/json" })
+    response.end(JSON.stringify(appdata))
   })
 }
 
@@ -72,3 +81,4 @@ const sendFile = function( response, filename ) {
 }
 
 server.listen( process.env.PORT || port )
+console.log( "Server listening on port " + ( process.env.PORT || port ) )

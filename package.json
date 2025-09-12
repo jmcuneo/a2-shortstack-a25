@@ -1,7 +1,8 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
+  "name": "a2-RayyanSyed",
+  "version": "1.0.0",
+  "description": "Assignment 2 - Shortstack",
+  "main": "server.improved.js",
   "author": "",
   "scripts": {
     "start": "node server.improved.js"

@@ -3,16 +3,38 @@
   <head>
     <title>CS4241 Assignment 2</title>
     <meta charset="utf-8">
-    <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
     
     <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+    <!-- Load js after DOM is parsed -->
+    <script src="js/main.js" defer></script>
   </head>
   <body>
+    <h1>Epic Expenses Tracker</h1>
     <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
+      <input type="text" id="item" placeholder="Expense name" required>
+      <input type="number" id="cost" placeholder="cost" required>
+      <input type="text" id="category" placeholder="category" required>
+      <button type="submit">Add Expense</button>
     </form>
+
+    <h2>Expenses</h2>
+    <table id="expenseTable" border="1">
+      <thead>
+      <tr>
+        <th>Item</th>
+        <th>Cost</th>
+        <th>Category</th>
+        <th>Date Added</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+
+
+      </tbody>
+    </table>
   </body>
 </html>

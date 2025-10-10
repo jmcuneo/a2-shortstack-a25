@@ -1,7 +1,7 @@
 # Aishwarya Silam - Habit Tracker
 ## Assignment 2 - Short Stack: Basic Two-tier Web Application using HTML/CSS/JS and Node.js  
 
-## Render link: 
+## Render link: https://a2-aishwaryasilam.onrender.com
 
 This application is a simple full-stack webpage that allows users to add, edt, and delete personal habits. Each habit can be logged with a name/description, frequency (in days), and the "next due date" of the habit. This uses a custom Node.js server to handle the static file serving and a REST APIL to manage the habits.
 

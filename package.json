@@ -1,12 +1,12 @@
 {
-  "name": "",
-  "version": "",
-  "description": "",
-  "author": "",
+  "name": "a2-aishwaryasilam",
+  "version": "1.0.0",
+  "description": "Habit Tracker",
+  "main": "server.improved.js",
   "scripts": {
     "start": "node server.improved.js"
   },
   "dependencies": {
-    "mime": "^2.6.0"
+    "mime-types": "^3.0.1"
   }
 }

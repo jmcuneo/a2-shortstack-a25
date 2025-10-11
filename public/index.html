@@ -1,18 +1,82 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>CS4241 Assignment 2</title>
+    <title>Skate Tracker</title>
     <meta charset="utf-8">
     <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/main.css">
     
-    <!-- get rid of favicon error -->
     <link rel="icon" href="data:;base64,iVBORw0KGgo=">
   </head>
   <body>
-    <form>
-      <input type="text" id="yourname" value="your name here">
-      <button>submit</button>
-    </form>
+    <div class="container">
+      <h1>Skate Trick Tracker</h1>
+      <p>Enter skate trick, which stances, and the day you first landed it!</p>
+      <form>
+        <div class="form-group horizontal">
+          <div class="input-pair">
+            <div class="input-item">
+              <label for="trickname">Trick Name</label>
+              <input type="text" id="trickname" placeholder="Enter trick name">
+            </div>
+            
+            <div class="input-item">
+              <label for="trickdate">Date Landed</label>
+              <input type="date" id="trickdate">
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group vertical">
+          <label style="margin-bottom: 10px;">Stance(s)</label>
+          <div class="stance-group">
+
+            <div class="stance-option">
+              <input id="trickRegular" type="checkbox">
+              <label for="trickRegular">Regular</label>
+            </div>
+            
+            <div class="stance-option">
+              <input id="trickFakie" type="checkbox">
+              <label for="trickFakie">Fakie</label>
+            </div>
+            
+            <div class="stance-option">
+              <input id="trickSwitch" type="checkbox">
+              <label for="trickSwitch">Switch</label>
+            </div>
+            
+            <div class="stance-option">
+              <input id="trickNollie" type="checkbox">
+              <label for="trickNollie">Nollie</label>
+            </div>
+
+          </div>
+        </div>
+        
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <hr>
+    
+    <div class="trickContainer">
+      <h2>Trick List</h2>
+      <table id="tricks">
+          <thead>
+            <tr>
+              <th>Trick</th>
+              <th>Landed</th>
+              <th>Regular</th>
+              <th>Fakie</th>
+              <th>Nollie</th>
+              <th>Switch</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tricksbody">
+
+          </tbody>
+      </table>
+      </div>
   </body>
 </html>

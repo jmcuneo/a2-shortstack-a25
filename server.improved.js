@@ -6,7 +6,7 @@ const http = require( "http" ),
       // file.
       mime = require( "mime" ),
       dir  = "public/",
-      port = 3000
+      port = 10000
 
 let nextId = 3;
 let skateTricks = [
